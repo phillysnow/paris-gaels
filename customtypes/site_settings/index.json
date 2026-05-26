@@ -6,12 +6,6 @@
   "format": "custom",
   "json": {
     "Main": {
-      "club_tagline": {
-        "type": "Text",
-        "config": {
-          "label": "Club tagline"
-        }
-      },
       "header_banner": {
         "type": "Image",
         "config": {
@@ -33,15 +27,6 @@
         "type": "Link",
         "config": {
           "label": "Social and external links",
-          "allowText": true,
-          "allowTargetBlank": true,
-          "repeat": true
-        }
-      },
-      "footer_links": {
-        "type": "Link",
-        "config": {
-          "label": "Footer links",
           "allowText": true,
           "allowTargetBlank": true,
           "repeat": true

@@ -74,6 +74,113 @@ type ArticleDocumentDataSlicesSlice =
   | ImageHighlightSlice
   | CallToActionSlice;
 
+type SportDocumentDataSlicesSlice =
+  | TextBlockSlice
+  | ImageHighlightSlice
+  | VideoEmbedSlice
+  | ImageGallerySlice
+  | CallToActionSlice;
+
+/**
+ * Content for Sport documents
+ */
+interface SportDocumentData {
+  /**
+   * Sport name field in *Sport*
+   *
+   * - **Field Type**: Text
+   * - **API ID Path**: sport.sport_name
+   * - **Tab**: Main
+   */
+  sport_name: prismic.KeyTextField;
+
+  /**
+   * Category badge field in *Sport*
+   *
+   * - **Field Type**: Text
+   * - **API ID Path**: sport.category_badge
+   * - **Tab**: Main
+   */
+  category_badge: prismic.KeyTextField;
+
+  /**
+   * Accent colour field in *Sport*
+   *
+   * - **Field Type**: Select
+   * - **API ID Path**: sport.accent
+   * - **Tab**: Main
+   */
+  accent: prismic.SelectField<"blue" | "red", "filled">;
+
+  /**
+   * Short description field in *Sport*
+   *
+   * - **Field Type**: Text
+   * - **API ID Path**: sport.description
+   * - **Tab**: Main
+   */
+  description: prismic.KeyTextField;
+
+  /**
+   * Featured image field in *Sport*
+   *
+   * - **Field Type**: Image
+   * - **API ID Path**: sport.featured_image
+   * - **Tab**: Main
+   */
+  featured_image: prismic.ImageField<never>;
+
+  /**
+   * Slice Zone field in *Sport*
+   *
+   * - **Field Type**: Slice Zone
+   * - **API ID Path**: sport.slices[]
+   * - **Tab**: Main
+   */
+  slices: prismic.SliceZone<SportDocumentDataSlicesSlice>; /**
+   * Meta Title field in *Sport*
+   *
+   * - **Field Type**: Text
+   * - **API ID Path**: sport.meta_title
+   * - **Tab**: SEO & Metadata
+   */
+  meta_title: prismic.KeyTextField;
+
+  /**
+   * Meta Description field in *Sport*
+   *
+   * - **Field Type**: Text
+   * - **API ID Path**: sport.meta_description
+   * - **Tab**: SEO & Metadata
+   */
+  meta_description: prismic.KeyTextField;
+
+  /**
+   * Meta Image field in *Sport*
+   *
+   * - **Field Type**: Image
+   * - **API ID Path**: sport.meta_image
+   * - **Tab**: SEO & Metadata
+   */
+  meta_image: prismic.ImageField<never>;
+}
+
+/**
+ * Sport document from Prismic
+ *
+ * - **API ID**: `sport`
+ * - **Repeatable**: `true`
+ * - **Documentation**: https://prismic.io/docs/content-modeling
+ *
+ * @typeParam Lang - Language API ID of the document.
+ */
+export type SportDocument<Lang extends string = string> =
+  prismic.PrismicDocumentWithUID<
+    Simplify<SportDocumentData>,
+    "sport",
+    Lang
+  >;
+
 /**
  * Content for Article documents
  */
@@ -90,17 +197,6 @@ interface ArticleDocumentData {
   publication_date: prismic.TimestampField;
 
   /**
-   * Featured image field in *Article*
-   *
-   * - **Field Type**: Image
-   * - **Placeholder**: *None*
-   * - **API ID Path**: article.featured_image
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/fields/image
-   */
-  featured_image: prismic.ImageField<never>;
-
-  /**
    * Excerpt field in *Article*
    *
    * - **Field Type**: Text
@@ -110,17 +206,6 @@ interface ArticleDocumentData {
    * - **Documentation**: https://prismic.io/docs/fields/text
    */
   excerpt: prismic.KeyTextField;
-
-  /**
-   * Translation group id field in *Article*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: article.translation_group_id
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  translation_group_id: prismic.KeyTextField;
 
   /**
    * Slice Zone field in *Article*
@@ -260,17 +345,6 @@ export type LandingPageDocument<Lang extends string = string> =
  */
 interface SiteSettingsDocumentData {
   /**
-   * Club tagline field in *Site settings*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: site_settings.club_tagline
-   * - **Tab**: Main
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  club_tagline: prismic.KeyTextField;
-
-  /**
    * Header banner image field in *Site settings*
    *
    * - **Field Type**: Image
@@ -305,18 +379,6 @@ interface SiteSettingsDocumentData {
     prismic.LinkField<string, string, unknown, prismic.FieldState, never>
   >;
 
-  /**
-   * Footer links field in *Site settings*
-   *
-   * - **Field Type**: Link
-   * - **Placeholder**: *None*
-   * - **API ID Path**: site_settings.footer_links
-   * - **Tab**: Navigation
-   * - **Documentation**: https://prismic.io/docs/fields/link
-   */
-  footer_links: prismic.Repeatable<
-    prismic.LinkField<string, string, unknown, prismic.FieldState, never>
-  >;
 }
 
 /**
@@ -338,6 +400,7 @@ export type SiteSettingsDocument<Lang extends string = string> =
 export type AllDocumentTypes =
   | ArticleDocument
   | LandingPageDocument
+  | SportDocument
   | SiteSettingsDocument;
 
 /**
@@ -839,6 +902,68 @@ export type NewsShowcaseSlice = prismic.SharedSlice<
 >;
 
 /**
+ * Primary content in *Video embed → Default → Primary*
+ */
+export interface VideoEmbedSliceDefaultPrimary {
+  /**
+   * Video field in *Video embed → Default → Primary*
+   *
+   * - **Field Type**: Embed
+   * - **API ID Path**: VideoEmbed.default.primary.video
+   */
+  video: prismic.EmbedField;
+
+  /**
+   * Caption field in *Video embed → Default → Primary*
+   *
+   * - **Field Type**: Text
+   * - **API ID Path**: VideoEmbed.default.primary.caption
+   */
+  caption: prismic.KeyTextField;
+}
+
+export type VideoEmbedSliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Simplify<VideoEmbedSliceDefaultPrimary>,
+  never
+>;
+
+type VideoEmbedSliceVariation = VideoEmbedSliceDefault;
+
+export type VideoEmbedSlice = prismic.SharedSlice<"VideoEmbed", VideoEmbedSliceVariation>;
+
+/**
+ * Primary content in *Image gallery → Items*
+ */
+export interface ImageGallerySliceDefaultItem {
+  /**
+   * Image field in *Image gallery → Items*
+   *
+   * - **Field Type**: Image
+   * - **API ID Path**: ImageGallery.items[].image
+   */
+  image: prismic.ImageField<never>;
+
+  /**
+   * Caption field in *Image gallery → Items*
+   *
+   * - **Field Type**: Text
+   * - **API ID Path**: ImageGallery.items[].caption
+   */
+  caption: prismic.KeyTextField;
+}
+
+export type ImageGallerySliceDefault = prismic.SharedSliceVariation<
+  "default",
+  Record<string, never>,
+  Simplify<ImageGallerySliceDefaultItem>
+>;
+
+type ImageGallerySliceVariation = ImageGallerySliceDefault;
+
+export type ImageGallerySlice = prismic.SharedSlice<"ImageGallery", ImageGallerySliceVariation>;
+
+/**
  * Primary content in *Sports grid → Default → Primary*
  */
 export interface SportsGridSliceDefaultPrimary {
@@ -884,52 +1009,6 @@ export interface SportsGridSliceDefaultPrimary {
 }
 
 /**
- * Primary content in *Sports grid → Items*
- */
-export interface SportsGridSliceDefaultItem {
-  /**
-   * Sport name field in *Sports grid → Items*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: SportsGrid.items[].sport_name
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  sport_name: prismic.KeyTextField;
-
-  /**
-   * Description field in *Sports grid → Items*
-   *
-   * - **Field Type**: Rich Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: SportsGrid.items[].description
-   * - **Documentation**: https://prismic.io/docs/fields/rich-text
-   */
-  description: prismic.RichTextField;
-
-  /**
-   * Category badge field in *Sports grid → Items*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: SportsGrid.items[].category_badge
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  category_badge: prismic.KeyTextField;
-
-  /**
-   * Accent bar field in *Sports grid → Items*
-   *
-   * - **Field Type**: Select
-   * - **Placeholder**: *None*
-   * - **Default Value**: blue
-   * - **API ID Path**: SportsGrid.items[].accent
-   * - **Documentation**: https://prismic.io/docs/fields/select
-   */
-  accent: prismic.SelectField<"blue" | "red", "filled">;
-}
-
-/**
  * Default variation for Sports grid Slice
  *
  * - **API ID**: `default`
@@ -939,7 +1018,7 @@ export interface SportsGridSliceDefaultItem {
 export type SportsGridSliceDefault = prismic.SharedSliceVariation<
   "default",
   Simplify<SportsGridSliceDefaultPrimary>,
-  Simplify<SportsGridSliceDefaultItem>
+  never
 >;
 
 /**
@@ -1311,6 +1390,9 @@ declare module "@prismicio/client" {
       LandingPageDocument,
       LandingPageDocumentData,
       LandingPageDocumentDataSlicesSlice,
+      SportDocument,
+      SportDocumentData,
+      SportDocumentDataSlicesSlice,
       SiteSettingsDocument,
       SiteSettingsDocumentData,
       AllDocumentTypes,
@@ -1322,6 +1404,10 @@ declare module "@prismicio/client" {
       HeroSliceDefaultPrimary,
       HeroSliceVariation,
       HeroSliceDefault,
+      ImageGallerySlice,
+      ImageGallerySliceDefaultItem,
+      ImageGallerySliceVariation,
+      ImageGallerySliceDefault,
       ImageHighlightSlice,
       ImageHighlightSliceDefaultPrimary,
       ImageHighlightSliceVariation,
@@ -1337,7 +1423,6 @@ declare module "@prismicio/client" {
       NewsShowcaseSliceDefault,
       SportsGridSlice,
       SportsGridSliceDefaultPrimary,
-      SportsGridSliceDefaultItem,
       SportsGridSliceVariation,
       SportsGridSliceDefault,
       StoryStatsSlice,
@@ -1354,6 +1439,10 @@ declare module "@prismicio/client" {
       TrainingLocationsSliceDefaultItem,
       TrainingLocationsSliceVariation,
       TrainingLocationsSliceDefault,
+      VideoEmbedSlice,
+      VideoEmbedSliceDefaultPrimary,
+      VideoEmbedSliceVariation,
+      VideoEmbedSliceDefault,
     };
   }
 }

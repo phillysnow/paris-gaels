@@ -11,5 +11,7 @@ export const components: Parameters<typeof SliceZone>[0]["components"] = {
 	JoinBand: dynamic(() => import("./JoinBand")),
 	TextBlock: dynamic(() => import("./TextBlock")),
 	ImageHighlight: dynamic(() => import("./ImageHighlight")),
+	VideoEmbed: dynamic(() => import("./VideoEmbed")),
+	ImageGallery: dynamic(() => import("./ImageGallery")),
 	CallToAction: dynamic(() => import("./CallToAction")),
 };
