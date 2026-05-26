@@ -9,6 +9,7 @@ export const repositoryName: string =
 export const routes: Route[] = [
   { type: "landing_page", uid: "home", path: "/:lang" },
   { type: "article", path: "/:lang/:uid" },
+  { type: "sport", path: "/:lang/sports/:uid" },
 ];
 
 export const linkResolver: LinkResolverFunction = (doc) => doc.url ?? "/";
