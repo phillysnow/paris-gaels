@@ -33,8 +33,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     return { title: "Not found" };
   }
 
+  const metaImage = prismic.isFilled.image(page.data.meta_image)
+    ? [{ url: page.data.meta_image.url }]
+    : undefined;
+
   return {
     title: page.data.meta_title ?? undefined,
+    description: page.data.meta_description ?? undefined,
+    openGraph: metaImage ? { images: metaImage } : undefined,
   };
 }
 

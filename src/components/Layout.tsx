@@ -2,6 +2,7 @@ import clsx from "clsx";
 import type * as prismic from "@prismicio/client";
 
 import { Header } from "./Header";
+import { Footer } from "./Footer";
 
 interface LayoutProps {
   locales: Array<{ lang: string; lang_name: string; url: string | null }>;
@@ -36,6 +37,7 @@ export function Layout({
 			>
 				{children}
 			</main>
+			<Footer settings={settings} />
 		</div>
 	);
 }

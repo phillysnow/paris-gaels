@@ -19,22 +19,10 @@
           "label": "Publication date"
         }
       },
-      "featured_image": {
-        "type": "Image",
-        "config": {
-          "label": "Featured image"
-        }
-      },
       "excerpt": {
         "type": "Text",
         "config": {
           "label": "Excerpt"
-        }
-      },
-      "translation_group_id": {
-        "type": "Text",
-        "config": {
-          "label": "Translation group id"
         }
       },
       "slices": {
