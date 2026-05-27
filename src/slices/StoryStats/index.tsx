@@ -58,19 +58,16 @@ export default function StoryStats({ slice, context: _ctx, index, slices }: Stor
 						</p>
 					</div>
 				) : null}
-				<div className="slice-stack mt-3 overflow-hidden">
-					<h2 className="slice-stack-inner font-display text-3xl font-bold text-pg-ink sm:text-4xl md:text-5xl">
-						{isFilled.keyText(primary.title_lead) ? (
-							<span className="block sm:inline">{primary.title_lead} </span>
-						) : null}
-						{isFilled.keyText(primary.title_highlight) ? (
-							<span className="text-pg-red">{primary.title_highlight}</span>
-						) : null}
-					</h2>
-				</div>
+				{isFilled.keyText(primary.title) ? (
+					<div className="slice-stack mt-3 overflow-hidden">
+						<h2 className="slice-stack-inner font-display text-3xl font-bold text-pg-royal [.surface-blue_&]:text-white sm:text-4xl md:text-5xl">
+							{primary.title}
+						</h2>
+					</div>
+				) : null}
 				{isFilled.richText(primary.intro) ? (
 					<div className="slice-stack mx-auto mt-6 max-w-3xl overflow-hidden">
-						<div className="slice-stack-inner text-pg-muted [&_a]:text-pg-royal [&_a]:underline">
+						<div className="slice-stack-inner text-pg-royal/70 [.surface-blue_&]:text-white/80 [&_a]:text-pg-royal [&_a]:underline">
 							<PrismicRichText field={primary.intro} />
 						</div>
 					</div>
@@ -80,15 +77,15 @@ export default function StoryStats({ slice, context: _ctx, index, slices }: Stor
 					<ul className="slice-items mt-14 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
 						{items.map((item, i) => (
 							<li key={i} className="slice-stack overflow-hidden">
-								<div className="slice-stack-inner rounded-xl border border-pg-card-border bg-pg-card px-5 py-8 shadow-sm shadow-black/5">
+								<div className="slice-stack-inner border border-pg-royal/20 bg-pg-card px-5 py-8 [.surface-blue_&]:border-white/20 [.surface-blue_&]:bg-white/10">
 									<div className="mb-4 flex justify-center">
 										<StatIcon name={item.icon ?? ""} />
 									</div>
 									{isFilled.keyText(item.stat_value) ? (
-										<p className="font-display text-3xl font-bold text-pg-ink">{item.stat_value}</p>
+										<p className="font-display text-3xl font-bold text-pg-royal [.surface-blue_&]:text-white">{item.stat_value}</p>
 									) : null}
 									{isFilled.keyText(item.stat_label) ? (
-										<p className="mt-2 text-sm text-pg-muted">{item.stat_label}</p>
+										<p className="mt-2 text-sm text-pg-royal/70 [.surface-blue_&]:text-white/60">{item.stat_label}</p>
 									) : null}
 								</div>
 							</li>

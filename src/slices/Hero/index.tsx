@@ -14,7 +14,7 @@ export default function Hero({ slice, context: _ctx }: HeroProps) {
 	return (
 		<section
 			id={anchor}
-			className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden bg-pg-deep px-4 py-28 text-center"
+			className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden bg-pg-royal px-4 py-28 text-center"
 		>
 			{isFilled.image(primary.background_image) ? (
 				<>
@@ -28,51 +28,33 @@ export default function Hero({ slice, context: _ctx }: HeroProps) {
 							loader={null}
 						/>
 					</div>
-					<div className="hero-bg-overlay pointer-events-none absolute inset-0 bg-pg-ink/70" />
+					<div className="hero-bg-overlay pointer-events-none absolute inset-0 bg-pg-royal/70" />
 				</>
 			) : (
-				<div className="hero-bg-media absolute inset-0 bg-pg-ink" />
+				<div className="hero-bg-media absolute inset-0 bg-pg-royal" />
 			)}
 
 			<div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center gap-6">
 				{isFilled.keyText(primary.eyebrow) ? (
-					<div className="hero-stack max-w-full overflow-hidden">
-						<p className="hero-stack-inner font-display text-sm font-semibold uppercase tracking-[0.2em] text-pg-anniversary">
-							{primary.eyebrow}
-						</p>
-					</div>
+					<p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-pg-red">
+						{primary.eyebrow}
+					</p>
 				) : null}
 
-				{(isFilled.keyText(primary.title_white) || isFilled.keyText(primary.title_gold)) ? (
-					<h1 className="flex w-full max-w-4xl flex-col items-center gap-1 sm:gap-2 font-display font-extrabold leading-tight tracking-tight">
-						{isFilled.keyText(primary.title_white) ? (
-							<div className="hero-stack w-full overflow-hidden">
-								<span className="hero-stack-inner block text-4xl text-white sm:text-5xl md:text-6xl lg:text-7xl">
-									{primary.title_white}
-								</span>
-							</div>
-						) : null}
-						{isFilled.keyText(primary.title_gold) ? (
-							<div className="hero-stack w-full overflow-hidden">
-								<span className="hero-stack-inner mt-1 block text-4xl text-pg-red sm:text-5xl md:text-6xl lg:text-7xl">
-									{primary.title_gold}
-								</span>
-							</div>
-						) : null}
+				{isFilled.keyText(primary.title) ? (
+					<h1 className="font-display text-4xl font-extrabold text-white sm:text-5xl md:text-6xl lg:text-7xl">
+						{primary.title}
 					</h1>
 				) : null}
 
 				{isFilled.richText(primary.description) ? (
-					<div className="hero-stack max-w-2xl overflow-hidden">
-						<div className="hero-stack-inner text-base text-white/85 sm:text-lg [&_a]:text-white [&_a]:underline">
-							<PrismicRichText field={primary.description} />
-						</div>
+					<div className="max-w-2xl text-base text-white/85 sm:text-lg [&_a]:text-white [&_a]:underline">
+						<PrismicRichText field={primary.description} />
 					</div>
 				) : null}
 
 				{(isFilled.link(primary.primary_cta) || isFilled.link(primary.secondary_cta)) ? (
-					<div className="hero-stack mt-4 overflow-hidden">
-						<div className="hero-stack-inner flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
+					<div className="mt-4 flex flex-col items-center justify-center gap-4 sm:flex-row sm:flex-wrap">
 							{isFilled.link(primary.primary_cta) ? (
 								<PrismicLink
 									field={primary.primary_cta}
@@ -86,7 +68,6 @@ export default function Hero({ slice, context: _ctx }: HeroProps) {
 								/>
 							) : null}
 						</div>
-					</div>
 				) : null}
 			</div>
 

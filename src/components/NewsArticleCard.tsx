@@ -2,7 +2,7 @@ import Link from "next/link";
 import type * as prismic from "@prismicio/client";
 
 export const newsCardClassName =
-	"block overflow-hidden rounded-xl border border-pg-card-border bg-pg-card text-left shadow-sm shadow-black/5 transition hover:border-pg-red/45 hover:shadow-md";
+	"block overflow-hidden border border-pg-royal/20 bg-pg-card text-left transition-colors duration-150 hover:border-pg-red";
 
 export function formatArticleDate(d: prismic.PrismicDocument): string {
 	const raw = (d.data as Record<string, unknown>).publication_date;
@@ -50,28 +50,25 @@ interface CardInnerProps {
 export function CardInner({ category, date_display, headline, summary }: CardInnerProps) {
 	return (
 		<>
-			<div
-				className="h-1 w-full rounded-full bg-gradient-to-r from-pg-royal to-pg-red"
-				aria-hidden
-			/>
+			<div className="h-1 w-full bg-pg-red" aria-hidden />
 			<div className="p-6">
 				<div className="mb-4 flex items-center justify-between gap-2">
 					{category ? (
-						<span className="rounded-full bg-pg-red px-3 py-1 text-xs font-bold text-white">
+						<span className="bg-pg-red px-3 py-1 text-xs font-bold text-white">
 							{category}
 						</span>
 					) : (
 						<span />
 					)}
 					{date_display ? (
-						<span className="text-xs text-pg-muted">{date_display}</span>
+						<span className="text-xs text-pg-royal/70">{date_display}</span>
 					) : null}
 				</div>
 				{headline ? (
-					<h3 className="font-display text-lg font-bold text-pg-ink">{headline}</h3>
+					<h3 className="font-display text-lg font-bold text-pg-royal">{headline}</h3>
 				) : null}
 				{summary ? (
-					<p className="mt-3 text-sm leading-relaxed text-pg-muted">{summary}</p>
+					<p className="mt-3 text-sm leading-relaxed text-pg-royal/70">{summary}</p>
 				) : null}
 			</div>
 		</>

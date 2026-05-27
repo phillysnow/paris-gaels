@@ -23,11 +23,10 @@ type NewsShowcaseProps = SliceComponentProps<prismic.Content.NewsShowcaseSlice, 
 
 interface SectionHeaderProps {
 	eyebrow: string | null;
-	title_white: string | null;
-	title_gold: string | null;
+	title: string | null;
 }
 
-function SectionHeader({ eyebrow, title_white, title_gold }: SectionHeaderProps) {
+function SectionHeader({ eyebrow, title }: SectionHeaderProps) {
 	return (
 		<div className="mx-auto max-w-content text-center">
 			{eyebrow ? (
@@ -37,12 +36,13 @@ function SectionHeader({ eyebrow, title_white, title_gold }: SectionHeaderProps)
 					</p>
 				</div>
 			) : null}
-			<div className="slice-stack mt-3 overflow-hidden">
-				<h2 className="slice-stack-inner font-display text-3xl font-bold text-pg-ink sm:text-4xl md:text-5xl">
-					{title_white ? <span>{title_white} </span> : null}
-					{title_gold ? <span className="text-pg-red">{title_gold}</span> : null}
-				</h2>
-			</div>
+			{title ? (
+				<div className="slice-stack mt-3 overflow-hidden">
+					<h2 className="slice-stack-inner font-display text-3xl font-bold text-pg-royal [.surface-blue_&]:text-white sm:text-4xl md:text-5xl">
+						{title}
+					</h2>
+				</div>
+			) : null}
 		</div>
 	);
 }
@@ -62,8 +62,7 @@ export default async function NewsShowcase({ slice, context, index, slices }: Ne
 	const surface = sliceSectionSurfaceClass(slice.slice_type, index, slices);
 
 	const eyebrow = isFilled.keyText(primary.eyebrow) ? primary.eyebrow : null;
-	const title_white = isFilled.keyText(primary.title_white) ? primary.title_white : null;
-	const title_gold = isFilled.keyText(primary.title_gold) ? primary.title_gold : null;
+	const title = isFilled.keyText(primary.title) ? primary.title : null;
 
 	const sectionClass = `px-4 py-20 sm:py-28 ${surface}`;
 
@@ -82,7 +81,7 @@ export default async function NewsShowcase({ slice, context, index, slices }: Ne
 
 		return (
 			<SliceReveal id={anchor} className={sectionClass}>
-				<SectionHeader eyebrow={eyebrow} title_white={title_white} title_gold={title_gold} />
+				<SectionHeader eyebrow={eyebrow} title={title} />
 				<ul className="slice-items mx-auto mt-14 grid max-w-content list-none gap-8 p-0 md:grid-cols-3">
 					{articles.map((article) => {
 						const href = prismicDocumentHrefForApp(article.url);
@@ -112,7 +111,7 @@ export default async function NewsShowcase({ slice, context, index, slices }: Ne
 						<div className="slice-stack-inner">
 							<Link
 								href={`/${segment}/news`}
-								className="inline-flex min-h-12 min-w-[12rem] items-center justify-center rounded-md bg-pg-red px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white shadow-lg shadow-pg-red/35 transition hover:bg-red-600"
+								className="inline-flex min-h-12 min-w-[12rem] items-center justify-center rounded bg-pg-red px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-red-600"
 							>
 								{viewAllText}
 							</Link>
@@ -125,7 +124,7 @@ export default async function NewsShowcase({ slice, context, index, slices }: Ne
 
 	return (
 		<SliceReveal id={anchor} className={sectionClass}>
-			<SectionHeader eyebrow={eyebrow} title_white={title_white} title_gold={title_gold} />
+			<SectionHeader eyebrow={eyebrow} title={title} />
 			<ul className="slice-items mx-auto mt-14 grid max-w-content list-none gap-8 p-0 md:grid-cols-3">
 				{items.map((item, i) => {
 					const category = isFilled.keyText(item.category) ? item.category : null;

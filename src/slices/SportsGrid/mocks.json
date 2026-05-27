@@ -8,14 +8,9 @@
 				"value": "surface",
 				"type": "Text"
 			},
-			"title_white": {
+			"title": {
 				"__TYPE__": "FieldContent",
-				"value": "pleasure",
-				"type": "Text"
-			},
-			"title_gold": {
-				"__TYPE__": "FieldContent",
-				"value": "bent",
+				"value": "Our Sports",
 				"type": "Text"
 			},
 			"section_id": {

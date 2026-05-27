@@ -62,25 +62,25 @@ export default async function Page({ params }: PageProps) {
     <Layout locales={locales} settings={settings}>
       <div className="h-24 md:h-[5.75rem]" />
 
-      <div className="border-b border-pg-card-border bg-white px-4 py-10">
+      <div className="border-b border-pg-royal/20 bg-white px-4 py-10">
         <div className="mx-auto max-w-content">
           <div className="flex flex-wrap items-start gap-4">
             <div className={`mt-1.5 h-10 w-1.5 shrink-0 rounded-full ${bar}`} />
             <div className="min-w-0 flex-1">
               <div className="mb-2 flex flex-wrap items-center gap-3">
                 {prismic.isFilled.keyText(page.data.sport_name) ? (
-                  <h1 className="font-display text-3xl font-bold text-pg-ink sm:text-4xl">
+                  <h1 className="font-display text-3xl font-bold text-pg-royal sm:text-4xl">
                     {page.data.sport_name}
                   </h1>
                 ) : null}
                 {prismic.isFilled.keyText(page.data.category_badge) ? (
-                  <span className="rounded bg-pg-surface-blue px-2.5 py-1 text-sm font-medium text-pg-ink ring-1 ring-pg-card-border">
+                  <span className="rounded bg-pg-royal/8 px-2.5 py-1 text-sm font-medium text-pg-royal ring-1 ring-pg-royal/20">
                     {page.data.category_badge}
                   </span>
                 ) : null}
               </div>
               {prismic.isFilled.keyText(page.data.description) ? (
-                <p className="max-w-2xl text-lg leading-relaxed text-pg-muted">
+                <p className="max-w-2xl text-lg leading-relaxed text-pg-royal/70">
                   {page.data.description}
                 </p>
               ) : null}

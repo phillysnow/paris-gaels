@@ -8,14 +8,9 @@
 				"value": "enter",
 				"type": "Text"
 			},
-			"title_gold": {
+			"title": {
 				"__TYPE__": "FieldContent",
-				"value": "independent",
-				"type": "Text"
-			},
-			"title_white": {
-				"__TYPE__": "FieldContent",
-				"value": "remember",
+				"value": "Training Locations",
 				"type": "Text"
 			},
 			"intro": {

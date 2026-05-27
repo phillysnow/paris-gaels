@@ -18,18 +18,10 @@
             "label": "Eyebrow"
           }
         },
-        "title_white": {
+        "title": {
           "type": "Text",
           "config": {
-            "label": "Title",
-            "placeholder": ""
-          }
-        },
-        "title_gold": {
-          "type": "Text",
-          "config": {
-            "label": "Title",
-            "placeholder": ""
+            "label": "Title"
           }
         },
         "section_id": {
