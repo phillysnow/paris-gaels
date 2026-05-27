@@ -1,102 +1,18 @@
-"use client";
-
-import { useRef } from "react";
 import { isFilled } from "@prismicio/client";
 import type * as prismic from "@prismicio/client";
 import { PrismicNextImage } from "@prismicio/next";
 import { PrismicLink, PrismicRichText } from "@prismicio/react";
 import type { SliceComponentProps } from "@prismicio/react";
 import { sectionIdFromKeyText } from "@/lib/section-id";
-import { gsap, useGSAP } from "@/lib/gsap-client";
 
 type HeroProps = SliceComponentProps<prismic.Content.HeroSlice, { lang: string }>;
 
 export default function Hero({ slice, context: _ctx }: HeroProps) {
 	const { primary } = slice;
 	const anchor = sectionIdFromKeyText(primary.section_id, "hero");
-	const sectionRef = useRef<HTMLElement>(null);
-
-	useGSAP(() => {
-		const section = sectionRef.current;
-		if (!section) return;
-
-		const mm = gsap.matchMedia();
-
-		mm.add("(prefers-reduced-motion: no-preference)", () => {
-			const bgMedia = section.querySelector(".hero-bg-media");
-			const overlay = section.querySelector(".hero-bg-overlay");
-			const stacks = section.querySelectorAll(".hero-stack-inner");
-			const hint = section.querySelector(".hero-scroll-hint");
-
-			const tl = gsap.timeline({
-				defaults: { ease: "power3.out" },
-				onComplete: () => {
-					if (hint) {
-						gsap.to(hint, {
-							y: 8,
-							duration: 0.85,
-							ease: "sine.inOut",
-							repeat: -1,
-							yoyo: true,
-						});
-					}
-				},
-			});
-
-			if (bgMedia) {
-				tl.from(bgMedia, { scale: 1.06, opacity: 0, duration: 1.05 }, 0);
-			}
-			if (overlay) {
-				tl.from(overlay, { opacity: 0, duration: 0.55 }, 0.15);
-			}
-			if (stacks.length) {
-				tl.from(
-					stacks,
-					{
-						yPercent: 100,
-						opacity: 0,
-						duration: 0.72,
-						stagger: 0.1,
-						ease: "power4.out",
-					},
-					"-=0.38",
-				);
-			}
-			if (hint) {
-				tl.from(
-					hint,
-					{ opacity: 0, y: 18, duration: 0.48, ease: "power2.out" },
-					stacks.length ? "-=0.28" : "+=0.2",
-				);
-			}
-
-			return () => {
-				tl.kill();
-				if (hint) {
-					gsap.killTweensOf(hint);
-				}
-			};
-		});
-
-		mm.add("(prefers-reduced-motion: reduce)", () => {
-			const reset = section.querySelectorAll(
-				".hero-bg-media, .hero-bg-overlay, .hero-stack-inner, .hero-scroll-hint",
-			);
-			gsap.set(reset, {
-				opacity: 1,
-				scale: 1,
-				y: 0,
-				yPercent: 0,
-				clearProps: "transform",
-			});
-		});
-
-		return () => mm.revert();
-	}, { scope: sectionRef });
 
 	return (
 		<section
-			ref={sectionRef}
 			id={anchor}
 			className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden bg-pg-deep px-4 py-28 text-center"
 		>
@@ -112,10 +28,10 @@ export default function Hero({ slice, context: _ctx }: HeroProps) {
 							loader={null}
 						/>
 					</div>
-					<div className="hero-bg-overlay pointer-events-none absolute inset-0 bg-gradient-to-b from-pg-royal/85 via-pg-ink/88 to-pg-deep/95" />
+					<div className="hero-bg-overlay pointer-events-none absolute inset-0 bg-pg-ink/70" />
 				</>
 			) : (
-				<div className="hero-bg-media absolute inset-0 bg-gradient-to-b from-pg-royal via-pg-ink to-pg-deep" />
+				<div className="hero-bg-media absolute inset-0 bg-pg-ink" />
 			)}
 
 			<div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center gap-6">
@@ -160,13 +76,13 @@ export default function Hero({ slice, context: _ctx }: HeroProps) {
 							{isFilled.link(primary.primary_cta) ? (
 								<PrismicLink
 									field={primary.primary_cta}
-									className="inline-flex min-h-12 min-w-[12rem] items-center justify-center rounded-md bg-pg-red px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white shadow-lg shadow-pg-red/35 transition hover:bg-red-600"
+									className="inline-flex min-h-12 min-w-[12rem] items-center justify-center rounded bg-pg-red px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-red-600"
 								/>
 							) : null}
 							{isFilled.link(primary.secondary_cta) ? (
 								<PrismicLink
 									field={primary.secondary_cta}
-									className="inline-flex min-h-12 min-w-[12rem] items-center justify-center rounded-md border-2 border-white px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition hover:bg-white/10 hover:ring-2 hover:ring-pg-red/70"
+									className="inline-flex min-h-12 min-w-[12rem] items-center justify-center rounded border-2 border-white px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-white/10"
 								/>
 							) : null}
 						</div>
