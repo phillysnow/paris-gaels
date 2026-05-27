@@ -26,15 +26,7 @@
           "placeholder": "Men, Ladies, Mixed..."
         }
       },
-      "accent": {
-        "type": "Select",
-        "config": {
-          "label": "Accent colour",
-          "options": ["blue", "red"],
-          "default_value": "blue"
-        }
-      },
-      "description": {
+"description": {
         "type": "Text",
         "config": {
           "label": "Short description"

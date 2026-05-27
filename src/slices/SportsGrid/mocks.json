@@ -54,11 +54,11 @@
 						}
 					],
 					[
-						"accent",
+						"category_badge",
 						{
 							"__TYPE__": "FieldContent",
-							"value": "blue",
-							"type": "Select"
+							"value": "Mixed",
+							"type": "Text"
 						}
 					]
 				]
