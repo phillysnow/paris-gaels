@@ -11,11 +11,6 @@ import { urlSegmentForPrismicLang } from "@/i18n";
 
 type SportsGridProps = SliceComponentProps<prismic.Content.SportsGridSlice, { lang: string }>;
 
-const accentBar: Record<string, string> = {
-	blue: "bg-pg-royal",
-	red: "bg-pg-red",
-};
-
 export default async function SportsGrid({ slice, context, index, slices }: SportsGridProps) {
 	const { primary } = slice;
 	const anchor = sectionIdFromKeyText(primary.section_id, "sports");
@@ -45,51 +40,41 @@ export default async function SportsGrid({ slice, context, index, slices }: Spor
 			</div>
 
 			{sports.length > 0 ? (
-				<div className="slice-items mx-auto mt-14 grid max-w-content gap-6 md:grid-cols-2">
-					{sports.map((sport) => {
-						const bar = accentBar[sport.data.accent ?? "blue"] ?? accentBar.blue;
-						return (
-							<div key={sport.id} className="slice-stack overflow-hidden">
-								<Link
-									href={`/${langSegment}/sports/${sport.uid}`}
-									className="block h-full"
-								>
-									<article className="slice-stack-inner relative h-full overflow-hidden border border-pg-royal/20 bg-pg-card text-left transition-colors duration-150 hover:border-pg-red">
-										<div className={`absolute left-0 top-0 h-full w-1.5 ${bar}`} />
+				<div className="slice-items mx-auto mt-14 grid max-w-content grid-cols-2 gap-4 lg:grid-cols-4">
+					{sports.map((sport, i) => (
+						<div key={sport.id} className="slice-stack overflow-hidden">
+							<Link href={`/${langSegment}/sports/${sport.uid}`} className="slice-stack-inner block">
+								<article className="border border-pg-royal/20 bg-pg-card transition-colors duration-150 hover:border-pg-red">
+									<div className="relative">
 										{isFilled.image(sport.data.featured_image) ? (
-											<div className="relative h-40 w-full overflow-hidden">
-												<PrismicNextImage
-													field={sport.data.featured_image}
-													fill
-													className="object-cover object-center"
-													sizes="(max-width: 768px) 100vw, 50vw"
-												/>
-											</div>
+											<PrismicNextImage
+												field={sport.data.featured_image}
+												className="h-auto w-full"
+												sizes="(max-width: 640px) 50vw, 25vw"
+											/>
+										) : (
+											<div className="aspect-square bg-pg-royal/10" />
+										)}
+										<span className="absolute bottom-0 left-0 bg-pg-red px-2.5 py-1 font-display text-xs font-bold leading-none text-white">
+											{String(i + 1).padStart(2, "0")}
+										</span>
+									</div>
+									<div className="border-t border-pg-royal/20 p-4">
+										{isFilled.keyText(sport.data.sport_name) ? (
+											<h3 className="font-display text-sm font-bold uppercase tracking-wide text-pg-royal [.surface-blue_&]:text-white">
+												{sport.data.sport_name}
+											</h3>
 										) : null}
-										<div className="p-6 pl-8">
-											<div className="mb-3 flex items-start justify-between gap-3">
-												{isFilled.keyText(sport.data.sport_name) ? (
-													<h3 className="font-display text-xl font-bold text-pg-royal">
-														{sport.data.sport_name}
-													</h3>
-												) : null}
-												{isFilled.keyText(sport.data.category_badge) ? (
-													<span className="shrink-0 rounded bg-pg-royal/8 px-2.5 py-1 text-xs font-medium text-pg-royal ring-1 ring-pg-royal/20">
-														{sport.data.category_badge}
-													</span>
-												) : null}
-											</div>
-											{isFilled.keyText(sport.data.description) ? (
-												<p className="text-sm leading-relaxed text-pg-royal/70">
-													{sport.data.description}
-												</p>
-											) : null}
-										</div>
-									</article>
-								</Link>
-							</div>
-						);
-					})}
+										{isFilled.keyText(sport.data.category_badge) ? (
+											<p className="mt-1 text-xs text-pg-royal/60 [.surface-blue_&]:text-white/60">
+												{sport.data.category_badge}
+											</p>
+										) : null}
+									</div>
+								</article>
+							</Link>
+						</div>
+					))}
 				</div>
 			) : null}
 		</SliceReveal>

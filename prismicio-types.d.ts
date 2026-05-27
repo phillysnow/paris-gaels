@@ -104,14 +104,6 @@ interface SportDocumentData {
   category_badge: prismic.KeyTextField;
 
   /**
-   * Accent colour field in *Sport*
-   *
-   * - **Field Type**: Select
-   * - **API ID Path**: sport.accent
-   * - **Tab**: Main
-   */
-  accent: prismic.SelectField<"blue" | "red", "filled">;
-
   /**
    * Short description field in *Sport*
    *

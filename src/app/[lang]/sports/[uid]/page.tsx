@@ -55,8 +55,7 @@ export default async function Page({ params }: PageProps) {
   const locales = allLocales.slice(1);
   const sliceContext = { lang: prismicLang ?? page.lang };
 
-  const accentBar: Record<string, string> = { blue: "bg-pg-royal", red: "bg-pg-red" };
-  const bar = accentBar[page.data.accent ?? "blue"] ?? accentBar.blue;
+  const bar = "bg-pg-red";
 
   return (
     <Layout locales={locales} settings={settings}>
