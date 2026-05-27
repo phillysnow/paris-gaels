@@ -14,7 +14,7 @@ export default function ImageHighlight({ slice, context: _ctx, index, slices }: 
 	return (
 		<SliceReveal className={`px-4 py-12 ${surface}`}>
 			{isFilled.image(slice.primary.image) ? (
-				<figure className="mx-auto max-w-4xl overflow-hidden rounded-xl border border-pg-card-border bg-pg-card shadow-lg shadow-black/10">
+				<figure className="mx-auto max-w-4xl overflow-hidden border border-pg-royal/20 bg-pg-card">
 					<div className="slice-reveal-media overflow-hidden">
 						<PrismicNextImage
 							field={slice.primary.image}
@@ -22,8 +22,8 @@ export default function ImageHighlight({ slice, context: _ctx, index, slices }: 
 						/>
 					</div>
 					{isFilled.richText(slice.primary.caption) ? (
-						<div className="slice-stack overflow-hidden border-t border-pg-card-border bg-white">
-							<figcaption className="slice-stack-inner px-4 py-3 text-center text-sm text-pg-muted">
+						<div className="slice-stack overflow-hidden border-t border-pg-royal/20 bg-white">
+							<figcaption className="slice-stack-inner px-4 py-3 text-center text-sm text-pg-royal/70">
 								<PrismicRichText field={slice.primary.caption} />
 							</figcaption>
 						</div>
@@ -31,7 +31,7 @@ export default function ImageHighlight({ slice, context: _ctx, index, slices }: 
 				</figure>
 			) : isFilled.richText(slice.primary.caption) ? (
 				<div className="slice-stack mx-auto max-w-3xl overflow-hidden">
-					<div className="slice-stack-inner text-center text-sm text-pg-muted">
+					<div className="slice-stack-inner text-center text-sm text-pg-royal/70">
 						<PrismicRichText field={slice.primary.caption} />
 					</div>
 				</div>

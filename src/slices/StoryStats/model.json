@@ -18,16 +18,10 @@
             "label": "Eyebrow"
           }
         },
-        "title_lead": {
+        "title": {
           "type": "Text",
           "config": {
-            "label": "Title (white)"
-          }
-        },
-        "title_highlight": {
-          "type": "Text",
-          "config": {
-            "label": "Title highlight (gold)"
+            "label": "Title"
           }
         },
         "intro": {

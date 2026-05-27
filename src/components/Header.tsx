@@ -9,24 +9,19 @@ import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
 
 import { Bounded } from "./Bounded";
 
-const localeLabels: Record<string, string> = {
-	"en-gb": "🇮🇪",
-	"fr-fr": "🇫🇷",
-};
-
 const SCROLL_SOLID_THRESHOLD_PX = 32;
 
 const navLinkSolid =
-	"font-display inline-flex items-center whitespace-nowrap rounded-md px-2.5 py-2 text-[0.8125rem] font-bold leading-none tracking-wide text-pg-ink antialiased ring-1 ring-transparent transition-[color,box-shadow,ring-color] duration-200 hover:bg-pg-red/8 hover:text-pg-ink hover:shadow-[0_6px_22px_-10px_rgba(229,45,47,0.35)] hover:ring-pg-red/40 md:text-[0.9375rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pg-red";
+	"font-display inline-flex items-center whitespace-nowrap px-2.5 py-2 text-[0.8125rem] font-bold leading-none tracking-wide text-pg-royal antialiased transition-colors duration-150 hover:text-pg-red md:text-[0.9375rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pg-red";
 
 const navLinkOverlay =
-	"font-display inline-flex items-center whitespace-nowrap rounded-md px-2.5 py-2 text-[0.8125rem] font-bold leading-none tracking-wide text-white antialiased ring-1 ring-transparent transition-[color,box-shadow,ring-color] duration-200 hover:bg-white/15 hover:text-white hover:shadow-[0_6px_22px_-10px_rgba(0,0,0,0.25)] hover:ring-white/35 md:text-[0.9375rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+	"font-display inline-flex items-center whitespace-nowrap px-2.5 py-2 text-[0.8125rem] font-bold leading-none tracking-wide text-white antialiased transition-colors duration-150 hover:text-white/70 md:text-[0.9375rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 const localeLinkSolid =
-	"flex h-9 min-w-[2.25rem] items-center justify-center rounded-full px-2 text-base leading-none text-pg-ink transition hover:bg-pg-red/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pg-red";
+	"text-sm font-medium text-pg-royal/60 transition-colors duration-150 hover:text-pg-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pg-red";
 
 const localeLinkOverlay =
-	"flex h-9 min-w-[2.25rem] items-center justify-center rounded-full px-2 text-base leading-none text-white transition hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+	"text-sm font-medium text-white/70 transition-colors duration-150 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 interface HeaderProps {
 	locales: Array<{ lang: string; lang_name: string; url: string | null }>;
@@ -73,20 +68,16 @@ export function Header({
 	const shellClass =
 		overlayOnHero
 			? clsx(
-					"fixed inset-x-0 top-0 z-50 w-full transition-[background-color,box-shadow,border-color,backdrop-filter] duration-300 ease-out",
+					"fixed inset-x-0 top-0 z-50 w-full transition-[background-color,border-color] duration-300 ease-out",
 					scrolled
-						? "border-b border-slate-200/90 bg-white shadow-sm shadow-slate-900/5"
-						: "border-b border-transparent bg-transparent shadow-none",
+						? "border-b border-slate-200/90 bg-white"
+						: "border-b border-transparent bg-transparent",
 				)
-			: "fixed inset-x-0 top-0 z-50 w-full border-b border-slate-200/90 bg-white shadow-sm shadow-slate-900/5";
+			: "fixed inset-x-0 top-0 z-50 w-full border-b border-slate-200/90 bg-white";
 
 	const dividerClass = useOverlayNav
-		? "hidden h-8 w-px shrink-0 bg-white/30 sm:block"
-		: "hidden h-8 w-px shrink-0 bg-pg-royal/25 sm:block";
-
-	const localeShellClass = useOverlayNav
-		? "inline-flex items-center rounded-full border border-white/35 bg-white/10 p-0.5 backdrop-blur-sm"
-		: "inline-flex items-center rounded-full border border-slate-200/90 bg-white p-0.5";
+		? "hidden h-5 w-px shrink-0 bg-white/30 sm:block"
+		: "hidden h-5 w-px shrink-0 bg-pg-royal/25 sm:block";
 
 	const logoShellClass = clsx(
 		"inline-block outline-offset-4 focus-visible:rounded-sm",
@@ -154,25 +145,19 @@ export function Header({
 
 						{locales.length > 0 ? (
 							<div className="flex items-center justify-center sm:justify-end">
-								<div
-									className={localeShellClass}
-									role="group"
-									aria-label="Language"
-								>
-									<ul className="flex items-center gap-0.5">
-										{locales.map((locale) => (
-											<li key={locale.lang}>
-												<PrismicNextLink
-													href={locale.url ?? "/"}
-													aria-label={`Change language to ${locale.lang_name}`}
-													className={localeLinkClass}
-												>
-													{localeLabels[locale.lang] || locale.lang}
-												</PrismicNextLink>
-											</li>
-										))}
-									</ul>
-								</div>
+								<ul className="flex items-center gap-4">
+									{locales.map((locale) => (
+										<li key={locale.lang}>
+											<PrismicNextLink
+												href={locale.url ?? "/"}
+												aria-label={`Change language to ${locale.lang_name}`}
+												className={localeLinkClass}
+											>
+												{locale.lang_name}
+											</PrismicNextLink>
+										</li>
+									))}
+								</ul>
 							</div>
 						) : null}
 					</div>

@@ -16,14 +16,14 @@ export default function CallToAction({ slice, context: _ctx, index, slices }: Ca
 			<div className="mx-auto max-w-2xl">
 				{isFilled.keyText(slice.primary.heading) ? (
 					<div className="slice-stack overflow-hidden">
-						<h2 className="slice-stack-inner font-display text-2xl font-bold text-pg-ink md:text-3xl">
+						<h2 className="slice-stack-inner font-display text-2xl font-bold text-pg-royal [.surface-blue_&]:text-white md:text-3xl">
 							{slice.primary.heading}
 						</h2>
 					</div>
 				) : null}
 				{isFilled.richText(slice.primary.description) ? (
 					<div className="slice-stack mt-4 overflow-hidden">
-						<div className="slice-stack-inner text-pg-muted [&_a]:text-pg-royal [&_a]:underline">
+						<div className="slice-stack-inner text-pg-royal/70 [.surface-blue_&]:text-white/80 [&_a]:text-pg-royal [&_a]:underline">
 							<PrismicRichText field={slice.primary.description} />
 						</div>
 					</div>
@@ -36,7 +36,7 @@ export default function CallToAction({ slice, context: _ctx, index, slices }: Ca
 									<PrismicLink
 										key={i}
 										field={link}
-										className="inline-flex rounded-md border-2 border-pg-red px-5 py-2.5 font-display text-sm font-semibold text-pg-red transition hover:bg-pg-red hover:text-white"
+										className="inline-flex rounded border-2 border-pg-red px-5 py-2.5 font-display text-sm font-semibold text-pg-red transition-colors duration-150 hover:bg-pg-red hover:text-white [.surface-blue_&]:border-white [.surface-blue_&]:text-white [.surface-blue_&]:hover:bg-white [.surface-blue_&]:hover:text-pg-royal"
 									/>
 								) : null,
 							)}

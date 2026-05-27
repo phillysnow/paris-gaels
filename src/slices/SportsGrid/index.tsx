@@ -35,16 +35,13 @@ export default async function SportsGrid({ slice, context, index, slices }: Spor
 						</p>
 					</div>
 				) : null}
-				<div className="slice-stack mt-3 overflow-hidden">
-					<h2 className="slice-stack-inner font-display text-3xl font-bold text-pg-ink sm:text-4xl md:text-5xl">
-						{isFilled.keyText(primary.title_white) ? (
-							<span className="text-pg-ink">{primary.title_white} </span>
-						) : null}
-						{isFilled.keyText(primary.title_gold) ? (
-							<span className="text-pg-red">{primary.title_gold}</span>
-						) : null}
-					</h2>
-				</div>
+				{isFilled.keyText(primary.title) ? (
+					<div className="slice-stack mt-3 overflow-hidden">
+						<h2 className="slice-stack-inner font-display text-3xl font-bold text-pg-royal [.surface-blue_&]:text-white sm:text-4xl md:text-5xl">
+							{primary.title}
+						</h2>
+					</div>
+				) : null}
 			</div>
 
 			{sports.length > 0 ? (
@@ -52,12 +49,12 @@ export default async function SportsGrid({ slice, context, index, slices }: Spor
 					{sports.map((sport) => {
 						const bar = accentBar[sport.data.accent ?? "blue"] ?? accentBar.blue;
 						return (
-							<div key={sport.id} className="slice-stack overflow-hidden rounded-xl">
+							<div key={sport.id} className="slice-stack overflow-hidden">
 								<Link
 									href={`/${langSegment}/sports/${sport.uid}`}
 									className="block h-full"
 								>
-									<article className="slice-stack-inner relative h-full overflow-hidden rounded-xl border border-pg-card-border bg-pg-card text-left shadow-sm shadow-black/5 transition-shadow hover:shadow-md">
+									<article className="slice-stack-inner relative h-full overflow-hidden border border-pg-royal/20 bg-pg-card text-left transition-colors duration-150 hover:border-pg-red">
 										<div className={`absolute left-0 top-0 h-full w-1.5 ${bar}`} />
 										{isFilled.image(sport.data.featured_image) ? (
 											<div className="relative h-40 w-full overflow-hidden">
@@ -72,18 +69,18 @@ export default async function SportsGrid({ slice, context, index, slices }: Spor
 										<div className="p-6 pl-8">
 											<div className="mb-3 flex items-start justify-between gap-3">
 												{isFilled.keyText(sport.data.sport_name) ? (
-													<h3 className="font-display text-xl font-bold text-pg-ink">
+													<h3 className="font-display text-xl font-bold text-pg-royal">
 														{sport.data.sport_name}
 													</h3>
 												) : null}
 												{isFilled.keyText(sport.data.category_badge) ? (
-													<span className="shrink-0 rounded bg-pg-surface-blue px-2.5 py-1 text-xs font-medium text-pg-ink ring-1 ring-pg-card-border">
+													<span className="shrink-0 rounded bg-pg-royal/8 px-2.5 py-1 text-xs font-medium text-pg-royal ring-1 ring-pg-royal/20">
 														{sport.data.category_badge}
 													</span>
 												) : null}
 											</div>
 											{isFilled.keyText(sport.data.description) ? (
-												<p className="text-sm leading-relaxed text-pg-muted">
+												<p className="text-sm leading-relaxed text-pg-royal/70">
 													{sport.data.description}
 												</p>
 											) : null}

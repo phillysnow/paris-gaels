@@ -485,24 +485,12 @@ export interface HeroSliceDefaultPrimary {
   eyebrow: prismic.KeyTextField;
 
   /**
-   * Title (white) field in *Hero → Default → Primary*
+   * Title field in *Hero → Default → Primary*
    *
    * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: Hero.default.primary.title_white
-   * - **Documentation**: https://prismic.io/docs/fields/text
+   * - **API ID Path**: Hero.default.primary.title
    */
-  title_white: prismic.KeyTextField;
-
-  /**
-   * Title (gold) field in *Hero → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: Hero.default.primary.title_gold
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  title_gold: prismic.KeyTextField;
+  title: prismic.KeyTextField;
 
   /**
    * Description field in *Hero → Default → Primary*
@@ -664,24 +652,12 @@ export interface JoinBandSliceDefaultPrimary {
   eyebrow: prismic.KeyTextField;
 
   /**
-   * Title (gold) field in *Join band → Default → Primary*
+   * Title field in *Join band → Default → Primary*
    *
    * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: JoinBand.default.primary.title_gold
-   * - **Documentation**: https://prismic.io/docs/fields/text
+   * - **API ID Path**: JoinBand.default.primary.title
    */
-  title_gold: prismic.KeyTextField;
-
-  /**
-   * Title (white) field in *Join band → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: JoinBand.default.primary.title_white
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  title_white: prismic.KeyTextField;
+  title: prismic.KeyTextField;
 
   /**
    * Description field in *Join band → Default → Primary*
@@ -776,24 +752,12 @@ export interface NewsShowcaseSliceDefaultPrimary {
   eyebrow: prismic.KeyTextField;
 
   /**
-   * Title (white) field in *News showcase → Default → Primary*
+   * Title field in *News showcase → Default → Primary*
    *
    * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: NewsShowcase.default.primary.title_white
-   * - **Documentation**: https://prismic.io/docs/fields/text
+   * - **API ID Path**: NewsShowcase.default.primary.title
    */
-  title_white: prismic.KeyTextField;
-
-  /**
-   * Title (gold) field in *News showcase → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: NewsShowcase.default.primary.title_gold
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  title_gold: prismic.KeyTextField;
+  title: prismic.KeyTextField;
 
   /**
    * Section anchor id field in *News showcase → Default → Primary*
@@ -981,21 +945,9 @@ export interface SportsGridSliceDefaultPrimary {
    * Title field in *Sports grid → Default → Primary*
    *
    * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: SportsGrid.default.primary.title_white
-   * - **Documentation**: https://prismic.io/docs/fields/text
+   * - **API ID Path**: SportsGrid.default.primary.title
    */
-  title_white: prismic.KeyTextField;
-
-  /**
-   * Title field in *Sports grid → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: SportsGrid.default.primary.title_gold
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  title_gold: prismic.KeyTextField;
+  title: prismic.KeyTextField;
 
   /**
    * Section anchor id field in *Sports grid → Default → Primary*
@@ -1053,24 +1005,12 @@ export interface StoryStatsSliceDefaultPrimary {
   eyebrow: prismic.KeyTextField;
 
   /**
-   * Title (white) field in *Story & stats → Default → Primary*
+   * Title field in *Story & stats → Default → Primary*
    *
    * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: StoryStats.default.primary.title_lead
-   * - **Documentation**: https://prismic.io/docs/fields/text
+   * - **API ID Path**: StoryStats.default.primary.title
    */
-  title_lead: prismic.KeyTextField;
-
-  /**
-   * Title highlight (gold) field in *Story & stats → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: StoryStats.default.primary.title_highlight
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  title_highlight: prismic.KeyTextField;
+  title: prismic.KeyTextField;
 
   /**
    * Intro field in *Story & stats → Default → Primary*
@@ -1222,24 +1162,12 @@ export interface TrainingLocationsSliceDefaultPrimary {
   eyebrow: prismic.KeyTextField;
 
   /**
-   * Title (gold) field in *Training locations → Default → Primary*
+   * Title field in *Training locations → Default → Primary*
    *
    * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: TrainingLocations.default.primary.title_gold
-   * - **Documentation**: https://prismic.io/docs/fields/text
+   * - **API ID Path**: TrainingLocations.default.primary.title
    */
-  title_gold: prismic.KeyTextField;
-
-  /**
-   * Title (white) field in *Training locations → Default → Primary*
-   *
-   * - **Field Type**: Text
-   * - **Placeholder**: *None*
-   * - **API ID Path**: TrainingLocations.default.primary.title_white
-   * - **Documentation**: https://prismic.io/docs/fields/text
-   */
-  title_white: prismic.KeyTextField;
+  title: prismic.KeyTextField;
 
   /**
    * Intro field in *Training locations → Default → Primary*

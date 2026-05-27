@@ -16,7 +16,7 @@ export function Footer({ settings }: FooterProps) {
   if (!socialLinks?.length) return null;
 
   return (
-    <footer className="border-t border-slate-200 bg-white">
+    <footer className="bg-pg-royal">
       <Bounded yPadding="sm">
         <nav
           aria-label="Social links"
@@ -26,7 +26,7 @@ export function Footer({ settings }: FooterProps) {
             <PrismicNextLink
               key={item.text}
               field={item}
-              className="text-sm text-pg-ink/60 transition-colors hover:text-pg-ink"
+              className="text-sm text-white/50 transition-colors duration-150 hover:text-white"
             >
               {item.text}
             </PrismicNextLink>

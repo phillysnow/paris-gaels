@@ -10,7 +10,7 @@ import { sliceSectionSurfaceClass } from "@/lib/sliceSurface";
 type TrainingLocationsProps = SliceComponentProps<prismic.Content.TrainingLocationsSlice, { lang: string }>;
 
 function Row({ icon, children }: { icon: string; children: React.ReactNode }) {
-	const cls = "mt-4 flex gap-3 text-left text-sm text-pg-muted";
+	const cls = "mt-4 flex gap-3 text-left text-sm text-pg-royal/70";
 	const accent = "mt-0.5 h-5 w-5 shrink-0 text-pg-red";
 	if (icon === "pin") {
 		return (
@@ -19,7 +19,7 @@ function Row({ icon, children }: { icon: string; children: React.ReactNode }) {
 					<path d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11z" />
 					<circle cx="12" cy="10" r="2.5" />
 				</svg>
-				<div className="text-pg-ink">{children}</div>
+				<div className="text-pg-royal">{children}</div>
 			</div>
 		);
 	}
@@ -30,7 +30,7 @@ function Row({ icon, children }: { icon: string; children: React.ReactNode }) {
 					<rect x="4" y="4" width="16" height="12" rx="2" />
 					<path d="M4 16h16M8 20h8" />
 				</svg>
-				<div className="text-pg-ink">{children}</div>
+				<div className="text-pg-royal">{children}</div>
 			</div>
 		);
 	}
@@ -40,13 +40,13 @@ function Row({ icon, children }: { icon: string; children: React.ReactNode }) {
 				<circle cx="12" cy="12" r="9" />
 				<path d="M12 7v5l3 3" strokeLinecap="round" />
 			</svg>
-			<div className="text-pg-ink">{children}</div>
+			<div className="text-pg-royal">{children}</div>
 		</div>
 	);
 }
 
 const venueCardClassStatic =
-	"block overflow-hidden rounded-xl border border-pg-card-border bg-pg-card p-8 text-left shadow-sm shadow-black/5";
+	"block overflow-hidden border border-pg-royal/20 bg-pg-card p-8 text-left";
 
 export default function TrainingLocations({ slice, context: _ctx, index, slices }: TrainingLocationsProps) {
 	const { primary, items } = slice;
@@ -63,19 +63,16 @@ export default function TrainingLocations({ slice, context: _ctx, index, slices 
 						</p>
 					</div>
 				) : null}
-				<div className="slice-stack mt-3 overflow-hidden">
-					<h2 className="slice-stack-inner font-display text-3xl font-bold text-pg-ink sm:text-4xl md:text-5xl">
-						{isFilled.keyText(primary.title_gold) ? (
-							<span className="text-pg-red">{primary.title_gold} </span>
-						) : null}
-						{isFilled.keyText(primary.title_white) ? (
-							<span className="text-pg-ink">{primary.title_white}</span>
-						) : null}
-					</h2>
-				</div>
+				{isFilled.keyText(primary.title) ? (
+					<div className="slice-stack mt-3 overflow-hidden">
+						<h2 className="slice-stack-inner font-display text-3xl font-bold text-pg-royal [.surface-blue_&]:text-white sm:text-4xl md:text-5xl">
+							{primary.title}
+						</h2>
+					</div>
+				) : null}
 				{isFilled.richText(primary.intro) ? (
 					<div className="slice-stack mx-auto mt-6 max-w-2xl overflow-hidden">
-						<div className="slice-stack-inner text-pg-muted [&_a]:text-pg-royal [&_a]:underline">
+						<div className="slice-stack-inner text-pg-royal/70 [&_a]:text-pg-royal [&_a]:underline">
 							<PrismicRichText field={primary.intro} />
 						</div>
 					</div>
@@ -87,7 +84,7 @@ export default function TrainingLocations({ slice, context: _ctx, index, slices 
 					const inner = (
 						<>
 							{isFilled.keyText(item.venue_name) ? (
-								<h3 className="font-display text-2xl font-bold text-pg-ink">{item.venue_name}</h3>
+								<h3 className="font-display text-2xl font-bold text-pg-royal">{item.venue_name}</h3>
 							) : null}
 							{isFilled.keyText(item.sports_line) ? (
 								<p className="mt-2 font-display text-sm font-semibold text-pg-red">{item.sports_line}</p>
@@ -111,7 +108,7 @@ export default function TrainingLocations({ slice, context: _ctx, index, slices 
 					);
 					if (isFilled.link(item.maps_link)) {
 						return (
-							<div key={i} className="slice-stack overflow-hidden rounded-xl">
+							<div key={i} className="slice-stack overflow-hidden">
 								<PrismicLink field={item.maps_link} className={`${newsCardClassName} slice-stack-inner block p-8`}>
 									{inner}
 								</PrismicLink>
@@ -119,7 +116,7 @@ export default function TrainingLocations({ slice, context: _ctx, index, slices 
 						);
 					}
 					return (
-						<div key={i} className="slice-stack overflow-hidden rounded-xl">
+						<div key={i} className="slice-stack overflow-hidden">
 							<article className={`${venueCardClassStatic} slice-stack-inner`}>
 								{inner}
 							</article>

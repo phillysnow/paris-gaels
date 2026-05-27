@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
 		<html lang="fr" className={`${display.variable} ${sans.variable}`}>
-			<body className="min-h-screen bg-pg-warm font-sans text-pg-ink antialiased">
+			<body className="min-h-screen bg-white font-sans text-pg-royal antialiased">
 				<PrismicPreview repositoryName={repositoryName} />
 				{children}
 			</body>

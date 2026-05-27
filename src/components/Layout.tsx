@@ -22,7 +22,7 @@ export function Layout({
 	children,
 }: LayoutProps) {
 	return (
-		<div className="text-pg-ink">
+		<div className="text-pg-royal">
 			<Header
 				locales={locales}
 				settings={settings}

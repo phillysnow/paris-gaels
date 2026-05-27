@@ -12,7 +12,7 @@ export default function TextBlock({ slice, context: _ctx, index, slices }: TextB
 	return (
 		<SliceReveal variant="minimal" className={`px-4 py-16 ${surface}`}>
 			<div className="slice-stack mx-auto max-w-3xl overflow-hidden">
-				<div className="slice-stack-inner prose prose-lg prose-slate prose-headings:font-display prose-headings:text-pg-ink prose-p:text-pg-muted prose-a:text-pg-royal prose-strong:text-pg-ink">
+				<div className="slice-stack-inner prose prose-lg prose-slate prose-headings:font-display prose-headings:text-pg-royal prose-p:text-pg-royal/70 prose-a:text-pg-royal prose-strong:text-pg-royal">
 					<PrismicRichText field={slice.primary.body} />
 				</div>
 			</div>

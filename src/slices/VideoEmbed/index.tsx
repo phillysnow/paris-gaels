@@ -14,13 +14,13 @@ export default function VideoEmbed({ slice, context: _ctx, index, slices }: Vide
 	return (
 		<SliceReveal className={`px-4 py-12 ${surface}`}>
 			<div className="mx-auto max-w-4xl">
-				<figure className="overflow-hidden rounded-xl border border-pg-card-border shadow-lg shadow-black/10">
+				<figure className="overflow-hidden border border-pg-royal/20">
 					<div
 						className="slice-reveal-media aspect-video w-full bg-black [&>iframe]:h-full [&>iframe]:w-full"
 						dangerouslySetInnerHTML={{ __html: slice.primary.video.html ?? "" }}
 					/>
 					{isFilled.keyText(slice.primary.caption) ? (
-						<figcaption className="border-t border-pg-card-border bg-white px-4 py-3 text-center text-sm text-pg-muted">
+						<figcaption className="border-t border-pg-royal/20 bg-white px-4 py-3 text-center text-sm text-pg-royal/70">
 							{slice.primary.caption}
 						</figcaption>
 					) : null}

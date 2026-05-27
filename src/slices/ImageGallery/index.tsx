@@ -20,7 +20,7 @@ export default function ImageGallery({ slice, context: _ctx, index, slices }: Im
 					{filledItems.map((item, i) => (
 						<figure
 							key={i}
-							className="slice-stack overflow-hidden rounded-xl border border-pg-card-border bg-pg-card shadow-sm shadow-black/5"
+							className="slice-stack overflow-hidden border border-pg-royal/20 bg-pg-card"
 						>
 							<div className="slice-stack-inner overflow-hidden">
 								<PrismicNextImage
@@ -30,7 +30,7 @@ export default function ImageGallery({ slice, context: _ctx, index, slices }: Im
 								/>
 							</div>
 							{isFilled.keyText(item.caption) ? (
-								<figcaption className="px-3 py-2 text-sm text-pg-muted">
+								<figcaption className="px-3 py-2 text-sm text-pg-royal/70">
 									{item.caption}
 								</figcaption>
 							) : null}

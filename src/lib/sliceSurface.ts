@@ -10,7 +10,6 @@ export function sliceSectionSurfaceClass(
   const nonHeroBefore = slices
     .slice(0, safeIndex)
     .filter((s) => s.slice_type !== "Hero").length;
-  const isWarm = nonHeroBefore % 2 === 0;
-  const bg = isWarm ? "bg-pg-warm" : "bg-pg-surface-blue";
-  return `${bg} border-t border-black/[0.06]`;
+  const isLight = nonHeroBefore % 2 === 0;
+  return isLight ? "bg-white border-t border-pg-royal/10" : "surface-blue bg-pg-royal border-t border-pg-royal";
 }
