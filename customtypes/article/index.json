@@ -38,6 +38,9 @@
             },
             "CallToAction": {
               "type": "SharedSlice"
+            },
+            "ImageGallery": {
+              "type": "SharedSlice"
             }
           }
         }
