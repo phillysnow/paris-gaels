@@ -21,7 +21,7 @@ export default {
 				sans: ["var(--font-sans)", "system-ui", "sans-serif"],
 			},
 			maxWidth: {
-				content: "72rem",
+				content: "90rem",
 			},
 		},
 	},

@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+@keyframes marquee {
+	from { transform: translate3d(0, 0, 0); }
+	to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marquee-reverse {
+	from { transform: translate3d(-50%, 0, 0); }
+	to { transform: translate3d(0, 0, 0); }
+}
+
 @layer base {
 	html {
 		scroll-behavior: smooth;
@@ -14,5 +24,9 @@
 	::selection {
 		background-color: rgb(13 82 159 / 0.28);
 		color: #fff;
+	}
+
+	p {
+		font-weight: 600;
 	}
 }

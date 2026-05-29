@@ -24,7 +24,7 @@ export async function getLocales(
     return {
       ...d,
       url: d.url ? rewriteLocaleInPath(d.url) : d.url,
-      lang_name: repository.languages.find((lang) => lang.id === d.lang)!.name,
+      lang_name: repository.languages.find((lang) => lang.id === d.lang)!.name.split(" - ")[0],
     };
   });
 }

@@ -25,14 +25,14 @@ export default async function SportsGrid({ slice, context, index, slices }: Spor
 			<div className="mx-auto max-w-content text-center">
 				{isFilled.keyText(primary.eyebrow) ? (
 					<div className="slice-stack overflow-hidden">
-						<p className="slice-stack-inner font-display text-sm font-semibold uppercase tracking-[0.2em] text-pg-red">
+						<p className="slice-stack-inner font-display text-base font-extrabold uppercase tracking-[0.2em] text-pg-red">
 							{primary.eyebrow}
 						</p>
 					</div>
 				) : null}
 				{isFilled.keyText(primary.title) ? (
-					<div className="slice-stack mt-3 overflow-hidden">
-						<h2 className="slice-stack-inner font-display text-3xl font-bold text-pg-royal [.surface-blue_&]:text-white sm:text-4xl md:text-5xl">
+					<div className="slice-stack mt-3 overflow-hidden pb-2">
+						<h2 className="slice-stack-inner font-display text-3xl font-bold leading-[1.2] text-pg-royal [.surface-blue_&]:text-white sm:text-4xl md:text-5xl">
 							{primary.title}
 						</h2>
 					</div>
@@ -41,34 +41,29 @@ export default async function SportsGrid({ slice, context, index, slices }: Spor
 
 			{sports.length > 0 ? (
 				<div className="slice-items mx-auto mt-14 grid max-w-content grid-cols-2 gap-4 lg:grid-cols-4">
-					{sports.map((sport, i) => (
+					{sports.map((sport) => (
 						<div key={sport.id} className="slice-stack overflow-hidden">
 							<Link href={`/${langSegment}/sports/${sport.uid}`} className="slice-stack-inner block">
 								<article className="border border-pg-royal/20 bg-pg-card transition-colors duration-150 hover:border-pg-red">
-									<div className="relative">
-										{isFilled.image(sport.data.featured_image) ? (
-											<PrismicNextImage
-												field={sport.data.featured_image}
-												className="h-auto w-full"
-												sizes="(max-width: 640px) 50vw, 25vw"
-											/>
-										) : (
-											<div className="aspect-square bg-pg-royal/10" />
-										)}
-										<span className="absolute bottom-0 left-0 bg-pg-red px-2.5 py-1 font-display text-xs font-bold leading-none text-white">
-											{String(i + 1).padStart(2, "0")}
-										</span>
-									</div>
-									<div className="border-t border-pg-royal/20 p-4">
+									{isFilled.image(sport.data.featured_image) ? (
+										<PrismicNextImage
+											field={sport.data.featured_image}
+											className="h-auto w-full"
+											sizes="(max-width: 640px) 50vw, 25vw"
+										/>
+									) : (
+										<div className="aspect-square bg-pg-royal/10" />
+									)}
+									<div className="min-h-36 border-l-4 border-t border-l-pg-red border-t-pg-royal/20 bg-white p-4">
 										{isFilled.keyText(sport.data.sport_name) ? (
-											<h3 className="font-display text-sm font-bold uppercase tracking-wide text-pg-royal [.surface-blue_&]:text-white">
+											<h3 className="font-display text-xl font-bold uppercase tracking-wide text-pg-royal sm:text-2xl">
 												{sport.data.sport_name}
 											</h3>
 										) : null}
 										{isFilled.keyText(sport.data.category_badge) ? (
-											<p className="mt-1 text-xs text-pg-royal/60 [.surface-blue_&]:text-white/60">
+											<span className="mt-2 inline-block rounded bg-pg-royal/8 px-2 py-0.5 text-xs font-medium text-pg-royal ring-1 ring-pg-royal/20">
 												{sport.data.category_badge}
-											</p>
+											</span>
 										) : null}
 									</div>
 								</article>

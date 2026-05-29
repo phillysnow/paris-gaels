@@ -7,8 +7,6 @@ import clsx from "clsx";
 import Link from "next/link";
 import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
 
-import { Bounded } from "./Bounded";
-
 const SCROLL_SOLID_THRESHOLD_PX = 32;
 
 const navLinkSolid =
@@ -18,10 +16,10 @@ const navLinkOverlay =
 	"font-display inline-flex items-center whitespace-nowrap px-2.5 py-2 text-[0.8125rem] font-bold leading-none tracking-wide text-white antialiased transition-colors duration-150 hover:text-white/70 md:text-[0.9375rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 const localeLinkSolid =
-	"text-sm font-medium text-pg-royal/60 transition-colors duration-150 hover:text-pg-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pg-red";
+	"inline-flex items-center rounded-full bg-pg-royal px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-pg-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pg-red";
 
 const localeLinkOverlay =
-	"text-sm font-medium text-white/70 transition-colors duration-150 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+	"inline-flex items-center rounded-full bg-white px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wide text-pg-royal transition-colors duration-150 hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 interface HeaderProps {
 	locales: Array<{ lang: string; lang_name: string; url: string | null }>;
@@ -70,10 +68,10 @@ export function Header({
 			? clsx(
 					"fixed inset-x-0 top-0 z-50 w-full transition-[background-color,border-color] duration-300 ease-out",
 					scrolled
-						? "border-b border-slate-200/90 bg-white"
-						: "border-b border-transparent bg-transparent",
+						? "border-b border-pg-royal bg-white"
+						: "border-b border-white bg-transparent",
 				)
-			: "fixed inset-x-0 top-0 z-50 w-full border-b border-slate-200/90 bg-white";
+			: "fixed inset-x-0 top-0 z-50 w-full border-b border-pg-royal bg-white";
 
 	const dividerClass = useOverlayNav
 		? "hidden h-5 w-px shrink-0 bg-white/30 sm:block"
@@ -86,7 +84,7 @@ export function Header({
 
 	return (
 		<header className={shellClass}>
-			<Bounded yPadding="sm">
+			<div className="mx-auto w-full max-w-content px-4 py-2">
 				<div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-6">
 					<div className="flex shrink-0 justify-center md:justify-start">
 						<PrismicNextLink href="/" className={logoShellClass}>
@@ -162,7 +160,7 @@ export function Header({
 						) : null}
 					</div>
 				</div>
-			</Bounded>
+			</div>
 		</header>
 	);
 }

@@ -53,14 +53,14 @@ export default function StoryStats({ slice, context: _ctx, index, slices }: Stor
 			<div className="mx-auto max-w-content">
 				{isFilled.keyText(primary.eyebrow) ? (
 					<div className="slice-stack overflow-hidden">
-						<p className="slice-stack-inner font-display text-sm font-semibold uppercase tracking-[0.2em] text-pg-red">
+						<p className="slice-stack-inner font-display text-base font-extrabold uppercase tracking-[0.2em] text-pg-red">
 							{primary.eyebrow}
 						</p>
 					</div>
 				) : null}
 				{isFilled.keyText(primary.title) ? (
-					<div className="slice-stack mt-3 overflow-hidden">
-						<h2 className="slice-stack-inner font-display text-3xl font-bold text-pg-royal [.surface-blue_&]:text-white sm:text-4xl md:text-5xl">
+					<div className="slice-stack mt-3 overflow-hidden pb-2">
+						<h2 className="slice-stack-inner font-display text-3xl font-bold leading-[1.2] text-pg-royal [.surface-blue_&]:text-white sm:text-4xl md:text-5xl">
 							{primary.title}
 						</h2>
 					</div>
