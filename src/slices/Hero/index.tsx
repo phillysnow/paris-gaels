@@ -28,7 +28,7 @@ export default function Hero({ slice, context: _ctx }: HeroProps) {
 							loader={null}
 						/>
 					</div>
-					<div className="hero-bg-overlay pointer-events-none absolute inset-0 bg-pg-royal/70" />
+					<div className="hero-bg-overlay pointer-events-none absolute inset-0 bg-pg-royal/50" />
 				</>
 			) : (
 				<div className="hero-bg-media absolute inset-0 bg-pg-royal" />
@@ -36,13 +36,13 @@ export default function Hero({ slice, context: _ctx }: HeroProps) {
 
 			<div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center gap-6">
 				{isFilled.keyText(primary.eyebrow) ? (
-					<p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-pg-red">
+					<p className="font-display text-base font-extrabold uppercase tracking-[0.2em] text-pg-red">
 						{primary.eyebrow}
 					</p>
 				) : null}
 
 				{isFilled.keyText(primary.title) ? (
-					<h1 className="font-display text-4xl font-extrabold text-white sm:text-5xl md:text-6xl lg:text-7xl">
+					<h1 className="font-display text-5xl font-extrabold tracking-wide text-white sm:text-6xl md:text-7xl lg:text-8xl">
 						{primary.title}
 					</h1>
 				) : null}
@@ -64,7 +64,7 @@ export default function Hero({ slice, context: _ctx }: HeroProps) {
 							{isFilled.link(primary.secondary_cta) ? (
 								<PrismicLink
 									field={primary.secondary_cta}
-									className="inline-flex min-h-12 min-w-[12rem] items-center justify-center rounded border-2 border-white px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-white/10"
+									className="inline-flex min-h-12 min-w-[12rem] items-center justify-center rounded bg-white px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-pg-royal transition-colors duration-150 hover:bg-white/90"
 								/>
 							) : null}
 						</div>

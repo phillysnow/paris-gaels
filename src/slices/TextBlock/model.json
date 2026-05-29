@@ -7,7 +7,7 @@
     {
       "id": "default",
       "name": "Default",
-      "description": "Default",
+      "description": "Full-width text",
       "docURL": "",
       "version": "initial",
       "imageUrl": "",
@@ -18,6 +18,110 @@
             "label": "Body",
             "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item,image,embed",
             "allowTargetBlank": true
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "imageRight",
+      "name": "Image right",
+      "description": "Text on the left, image on the right",
+      "docURL": "",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "body": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Body",
+            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item",
+            "allowTargetBlank": true
+          }
+        },
+        "image": {
+          "type": "Image",
+          "config": {
+            "label": "Image",
+            "constraint": {},
+            "thumbnails": []
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "imageLeft",
+      "name": "Image left",
+      "description": "Image on the left, text on the right",
+      "docURL": "",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "body": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Body",
+            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item",
+            "allowTargetBlank": true
+          }
+        },
+        "image": {
+          "type": "Image",
+          "config": {
+            "label": "Image",
+            "constraint": {},
+            "thumbnails": []
+          }
+        }
+      },
+      "items": {}
+    }
+    ,{
+      "id": "videoRight",
+      "name": "Video right",
+      "description": "Text on the left, video on the right",
+      "docURL": "",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "body": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Body",
+            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item",
+            "allowTargetBlank": true
+          }
+        },
+        "video": {
+          "type": "Embed",
+          "config": {
+            "label": "Video"
+          }
+        }
+      },
+      "items": {}
+    },
+    {
+      "id": "videoLeft",
+      "name": "Video left",
+      "description": "Video on the left, text on the right",
+      "docURL": "",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "body": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Body",
+            "multi": "paragraph,heading2,heading3,strong,em,hyperlink,list-item,o-list-item",
+            "allowTargetBlank": true
+          }
+        },
+        "video": {
+          "type": "Embed",
+          "config": {
+            "label": "Video"
           }
         }
       },

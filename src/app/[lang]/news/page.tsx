@@ -72,7 +72,7 @@ export default async function Page({ params }: PageProps) {
 		>
 			<section className="border-t border-black/[0.06] bg-white px-4 py-20 sm:py-28">
 				<div className="mx-auto max-w-content text-center">
-					<p className="font-display text-sm font-semibold uppercase tracking-[0.2em] text-pg-red">
+					<p className="font-display text-base font-extrabold uppercase tracking-[0.2em] text-pg-red">
 						{copy.eyebrow}
 					</p>
 					<h1 className="mt-3 font-display text-3xl font-bold text-pg-royal sm:text-4xl md:text-5xl">

@@ -689,6 +689,19 @@ export interface JoinBandSliceDefaultPrimary {
 }
 
 /**
+ * Item in *Join band → Default → Items*
+ */
+export interface JoinBandSliceDefaultItem {
+  /**
+   * Image field in *Join band → Default → Items*
+   *
+   * - **Field Type**: Image
+   * - **API ID Path**: JoinBand.default.items[].image
+   */
+  image: prismic.ImageField;
+}
+
+/**
  * Default variation for Join band Slice
  *
  * - **API ID**: `default`
@@ -698,7 +711,7 @@ export interface JoinBandSliceDefaultPrimary {
 export type JoinBandSliceDefault = prismic.SharedSliceVariation<
   "default",
   Simplify<JoinBandSliceDefaultPrimary>,
-  never
+  Simplify<JoinBandSliceDefaultItem>
 >;
 
 /**
@@ -1123,9 +1136,98 @@ export type TextBlockSliceDefault = prismic.SharedSliceVariation<
 >;
 
 /**
+ * Primary content in *Text block → Image right → Primary*
+ */
+export interface TextBlockSliceImageRightPrimary {
+  body: prismic.RichTextField;
+  image: prismic.ImageField;
+}
+
+/**
+ * Image right variation for Text block Slice
+ *
+ * - **API ID**: `imageRight`
+ * - **Description**: Text on the left, image on the right
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TextBlockSliceImageRight = prismic.SharedSliceVariation<
+  "imageRight",
+  Simplify<TextBlockSliceImageRightPrimary>,
+  never
+>;
+
+/**
+ * Primary content in *Text block → Image left → Primary*
+ */
+export interface TextBlockSliceImageLeftPrimary {
+  body: prismic.RichTextField;
+  image: prismic.ImageField;
+}
+
+/**
+ * Image left variation for Text block Slice
+ *
+ * - **API ID**: `imageLeft`
+ * - **Description**: Image on the left, text on the right
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TextBlockSliceImageLeft = prismic.SharedSliceVariation<
+  "imageLeft",
+  Simplify<TextBlockSliceImageLeftPrimary>,
+  never
+>;
+
+/**
+ * Primary content in *Text block → Video right → Primary*
+ */
+export interface TextBlockSliceVideoRightPrimary {
+  body: prismic.RichTextField;
+  video: prismic.EmbedField;
+}
+
+/**
+ * Video right variation for Text block Slice
+ *
+ * - **API ID**: `videoRight`
+ * - **Description**: Text on the left, video on the right
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TextBlockSliceVideoRight = prismic.SharedSliceVariation<
+  "videoRight",
+  Simplify<TextBlockSliceVideoRightPrimary>,
+  never
+>;
+
+/**
+ * Primary content in *Text block → Video left → Primary*
+ */
+export interface TextBlockSliceVideoLeftPrimary {
+  body: prismic.RichTextField;
+  video: prismic.EmbedField;
+}
+
+/**
+ * Video left variation for Text block Slice
+ *
+ * - **API ID**: `videoLeft`
+ * - **Description**: Video on the left, text on the right
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type TextBlockSliceVideoLeft = prismic.SharedSliceVariation<
+  "videoLeft",
+  Simplify<TextBlockSliceVideoLeftPrimary>,
+  never
+>;
+
+/**
  * Slice variation for *Text block*
  */
-type TextBlockSliceVariation = TextBlockSliceDefault;
+type TextBlockSliceVariation =
+  | TextBlockSliceDefault
+  | TextBlockSliceImageRight
+  | TextBlockSliceImageLeft
+  | TextBlockSliceVideoRight
+  | TextBlockSliceVideoLeft;
 
 /**
  * Text block Shared Slice

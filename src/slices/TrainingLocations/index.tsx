@@ -27,8 +27,8 @@ function Row({ icon, children }: { icon: string; children: React.ReactNode }) {
 		return (
 			<div className={cls}>
 				<svg className={accent} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-					<rect x="4" y="4" width="16" height="12" rx="2" />
-					<path d="M4 16h16M8 20h8" />
+					<circle cx="12" cy="12" r="10" />
+					<text x="12" y="16.5" textAnchor="middle" fontSize="11" fontWeight="800" fontFamily="system-ui,sans-serif" fill="currentColor" stroke="none">M</text>
 				</svg>
 				<div className="text-pg-royal">{children}</div>
 			</div>
@@ -58,21 +58,21 @@ export default function TrainingLocations({ slice, context: _ctx, index, slices 
 			<div className="mx-auto max-w-content text-center">
 				{isFilled.keyText(primary.eyebrow) ? (
 					<div className="slice-stack overflow-hidden">
-						<p className="slice-stack-inner font-display text-sm font-semibold uppercase tracking-[0.2em] text-pg-red">
+						<p className="slice-stack-inner font-display text-base font-extrabold uppercase tracking-[0.2em] text-pg-red">
 							{primary.eyebrow}
 						</p>
 					</div>
 				) : null}
 				{isFilled.keyText(primary.title) ? (
-					<div className="slice-stack mt-3 overflow-hidden">
-						<h2 className="slice-stack-inner font-display text-3xl font-bold text-pg-royal [.surface-blue_&]:text-white sm:text-4xl md:text-5xl">
+					<div className="slice-stack mt-3 overflow-hidden pb-2">
+						<h2 className="slice-stack-inner font-display text-3xl font-bold leading-[1.2] text-pg-royal [.surface-blue_&]:text-white sm:text-4xl md:text-5xl">
 							{primary.title}
 						</h2>
 					</div>
 				) : null}
 				{isFilled.richText(primary.intro) ? (
 					<div className="slice-stack mx-auto mt-6 max-w-2xl overflow-hidden">
-						<div className="slice-stack-inner text-pg-royal/70 [&_a]:text-pg-royal [&_a]:underline">
+						<div className="slice-stack-inner text-pg-royal/70 [.surface-blue_&]:text-white/80 [&_a]:text-pg-royal [&_a]:underline">
 							<PrismicRichText field={primary.intro} />
 						</div>
 					</div>

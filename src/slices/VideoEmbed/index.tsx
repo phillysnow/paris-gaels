@@ -13,7 +13,7 @@ export default function VideoEmbed({ slice, context: _ctx, index, slices }: Vide
 
 	return (
 		<SliceReveal className={`px-4 py-12 ${surface}`}>
-			<div className="mx-auto max-w-4xl">
+			<div className="mx-auto max-w-content">
 				<figure className="overflow-hidden border border-pg-royal/20">
 					<div
 						className="slice-reveal-media aspect-video w-full bg-black [&>iframe]:h-full [&>iframe]:w-full"

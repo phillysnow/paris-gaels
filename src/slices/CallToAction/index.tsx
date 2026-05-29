@@ -13,7 +13,7 @@ export default function CallToAction({ slice, context: _ctx, index, slices }: Ca
 
 	return (
 		<SliceReveal variant="centered" className={`px-4 py-16 text-center ${surface}`}>
-			<div className="mx-auto max-w-2xl">
+			<div className="mx-auto max-w-content">
 				{isFilled.keyText(slice.primary.heading) ? (
 					<div className="slice-stack overflow-hidden">
 						<h2 className="slice-stack-inner font-display text-2xl font-bold text-pg-royal [.surface-blue_&]:text-white md:text-3xl">
