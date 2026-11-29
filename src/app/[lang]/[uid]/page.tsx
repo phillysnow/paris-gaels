@@ -4,6 +4,7 @@ import { cache } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
+import { documentAlternates } from "@/lib/alternates";
 import { getLocales } from "@/lib/getLocales";
 import { reverseLocaleLookup, urlSegmentForPrismicLang } from "@/i18n";
 import { createClient } from "@/prismicio";
@@ -41,6 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: page.data.meta_title ?? undefined,
     description: page.data.meta_description ?? undefined,
     openGraph: metaImage ? { images: metaImage } : undefined,
+    alternates: await documentAlternates(page, createClient()),
   };
 }
 
