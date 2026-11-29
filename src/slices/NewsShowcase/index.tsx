@@ -72,7 +72,7 @@ export default async function NewsShowcase({ slice, context, index, slices }: Ne
 			lang,
 			page: 1,
 			pageSize: 3,
-			orderings: [{ field: "document.first_publication_date", direction: "desc" }],
+			orderings: [{ field: "my.article.publication_date", direction: "desc" }],
 		});
 		const segment = urlSegmentForPrismicLang(lang);
 		const viewAllText = isFilled.keyText(primary.view_all_label)

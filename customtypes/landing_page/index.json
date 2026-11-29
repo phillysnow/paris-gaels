@@ -35,15 +35,6 @@
             },
             "JoinBand": {
               "type": "SharedSlice"
-            },
-            "TextBlock": {
-              "type": "SharedSlice"
-            },
-            "ImageHighlight": {
-              "type": "SharedSlice"
-            },
-            "CallToAction": {
-              "type": "SharedSlice"
             }
           }
         }
