@@ -15,5 +15,6 @@ export async function middleware(request: NextRequest): Promise<Response | undef
 }
 
 export const config = {
-  matcher: ["/((?!_next|api|slice-simulator|icon.svg).*)"],
+  // Skip Next internals, API routes, the slice simulator, and any file with an extension (favicons, images, robots.txt…).
+  matcher: ["/((?!_next|api|slice-simulator|.*\\..*).*)"],
 };

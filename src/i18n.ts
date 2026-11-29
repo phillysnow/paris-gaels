@@ -123,3 +123,15 @@ export function prismicLocaleForQuery(raw: string | null | undefined): string | 
   if (Object.hasOwn(LOCALES, raw)) return raw;
   return reverseLocaleLookup(String(raw).toLowerCase());
 }
+
+/** BCP 47 tag for hreflang / <html lang>, e.g. "en-gb" -> "en-GB". */
+export function hreflangForPrismicLang(prismicLang: string): string {
+  const [language, region] = prismicLang.split("-");
+  return region ? `${language.toLowerCase()}-${region.toUpperCase()}` : language.toLowerCase();
+}
+
+/** <html lang> value for a URL locale segment ("en" -> "en-GB"); falls back to French. */
+export function htmlLangForSegment(segment: string | undefined): string {
+  const prismicLang = reverseLocaleLookup(segment) ?? "fr-fr";
+  return hreflangForPrismicLang(prismicLang);
+}
