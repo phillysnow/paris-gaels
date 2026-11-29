@@ -10,16 +10,16 @@ import { PrismicNextImage, PrismicNextLink } from "@prismicio/next";
 const SCROLL_SOLID_THRESHOLD_PX = 32;
 
 const navLinkSolid =
-	"font-display inline-flex items-center whitespace-nowrap px-2.5 py-2 text-[0.8125rem] font-bold leading-none tracking-wide text-pg-royal antialiased transition-colors duration-150 hover:text-pg-red md:text-[0.9375rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pg-red";
+	"font-display inline-flex items-center whitespace-nowrap px-2.5 py-2 text-[0.8125rem] font-bold leading-none tracking-wide text-pg-royal antialiased transition-colors duration-150 hover:text-pg-red md:text-[0.9375rem] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pg-red";
 
 const navLinkOverlay =
-	"font-display inline-flex items-center whitespace-nowrap px-2.5 py-2 text-[0.8125rem] font-bold leading-none tracking-wide text-white antialiased transition-colors duration-150 hover:text-white/70 md:text-[0.9375rem] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
+	"font-display inline-flex items-center whitespace-nowrap px-2.5 py-2 text-[0.8125rem] font-bold leading-none tracking-wide text-white antialiased transition-colors duration-150 hover:text-white/70 md:text-[0.9375rem] focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 const localeLinkSolid =
-	"inline-flex items-center rounded-full bg-pg-royal px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-pg-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pg-red";
+	"inline-flex items-center rounded-full bg-pg-royal px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-pg-red focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pg-red";
 
 const localeLinkOverlay =
-	"inline-flex items-center rounded-full bg-white px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wide text-pg-royal transition-colors duration-150 hover:bg-white/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
+	"inline-flex items-center rounded-full bg-white px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wide text-pg-royal transition-colors duration-150 hover:bg-white/90 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-white";
 
 const socialIcons: Record<string, React.ReactNode> = {
 	facebook: (
@@ -149,7 +149,7 @@ export function Header({
 		: "text-pg-royal hover:text-pg-red";
 
 	const logoShellClass = clsx(
-		"inline-block outline-offset-4 focus-visible:rounded-sm",
+		"inline-block outline-offset-4 focus-visible:rounded-xs",
 		useOverlayNav && "[&_img]:drop-shadow-[0_2px_12px_rgba(0,0,0,0.55)]",
 	);
 
@@ -158,7 +158,7 @@ export function Header({
 	const mobileSocialIconClass =
 		"text-pg-royal transition-colors duration-150 hover:text-pg-royal/50";
 	const mobileNavLinkClass =
-		"font-display flex items-center whitespace-nowrap px-3 py-3 text-base font-bold leading-none tracking-wide text-pg-royal antialiased transition-colors duration-150 hover:text-pg-red focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pg-red";
+		"font-display flex items-center whitespace-nowrap px-3 py-3 text-base font-bold leading-none tracking-wide text-pg-royal antialiased transition-colors duration-150 hover:text-pg-red focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pg-red";
 
 	return (
 		<header className={shellClass}>
@@ -173,6 +173,8 @@ export function Header({
 								<PrismicNextImage
 									field={data.header_banner}
 									alt=""
+									sizes="192px"
+									priority
 									className="max-h-14 w-auto max-w-[min(100%,12rem)] object-contain md:max-h-16"
 								/>
 							)}
@@ -258,7 +260,7 @@ export function Header({
 								aria-expanded={mobileOpen}
 								onClick={() => setMobileOpen((v) => !v)}
 								className={clsx(
-									"inline-flex items-center justify-center rounded-md p-1.5 transition-colors duration-150 lg:hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pg-red",
+									"inline-flex items-center justify-center rounded-md p-1.5 transition-colors duration-150 lg:hidden focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pg-red",
 									burgerClass,
 								)}
 							>

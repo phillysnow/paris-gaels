@@ -32,7 +32,7 @@ export function Layout({
 			/>
 			<main
 				className={clsx(
-					!overlayOnHero && "pt-24 md:pt-[5.75rem]",
+					!overlayOnHero && "pt-24 md:pt-23",
 				)}
 			>
 				{children}

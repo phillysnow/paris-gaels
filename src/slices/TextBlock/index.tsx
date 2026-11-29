@@ -9,7 +9,7 @@ import { sliceSectionSurfaceClass } from "@/lib/sliceSurface";
 type TextBlockProps = SliceComponentProps<prismic.Content.TextBlockSlice, { lang: string }>;
 
 const proseClass =
-	"prose prose-lg prose-slate max-w-none prose-headings:font-display prose-headings:text-pg-royal prose-p:text-pg-royal/70 prose-li:text-pg-royal/70 prose-a:text-pg-royal prose-strong:text-pg-royal [.surface-blue_&]:prose-headings:text-white [.surface-blue_&]:prose-p:text-white/80 [.surface-blue_&]:prose-li:text-white/80 [.surface-blue_&]:prose-strong:text-white [.surface-blue_&]:prose-a:text-white/80";
+	"prose prose-lg prose-slate max-w-none prose-headings:font-display prose-headings:text-pg-royal prose-p:text-pg-royal/70 prose-li:text-pg-royal/70 prose-a:text-pg-royal prose-strong:text-pg-royal prose-headings:in-[.surface-blue]:text-white prose-p:in-[.surface-blue]:text-white/80 prose-li:in-[.surface-blue]:text-white/80 prose-strong:in-[.surface-blue]:text-white prose-a:in-[.surface-blue]:text-white/80";
 
 export default function TextBlock({ slice, index, slices }: TextBlockProps) {
 	const surface = sliceSectionSurfaceClass(slice.slice_type, index, slices);
@@ -65,7 +65,8 @@ export default function TextBlock({ slice, index, slices }: TextBlockProps) {
 							<div className="w-full shrink-0 lg:w-[45%]">
 								<PrismicNextImage
 									field={primary.image}
-									className="h-auto w-full rounded border border-pg-royal/10 object-cover shadow-sm"
+									sizes="(min-width: 1024px) 45vw, 100vw"
+									className="h-auto w-full rounded-sm border border-pg-royal/10 object-cover shadow-xs"
 								/>
 							</div>
 						) : null}

@@ -101,7 +101,7 @@ export function GalleryGrid({ items }: GalleryGridProps) {
 						<button
 							onClick={() => openLightbox(0)}
 							className={[
-								"relative overflow-hidden group focus-visible:outline-none",
+								"relative overflow-hidden group focus-visible:outline-hidden",
 								preview.length >= 5 ? "col-span-2 row-span-2" : "",
 							].join(" ")}
 							aria-label="Open image"
@@ -124,7 +124,7 @@ export function GalleryGrid({ items }: GalleryGridProps) {
 							<button
 								key={globalIndex}
 								onClick={() => openLightbox(globalIndex)}
-								className="relative overflow-hidden group focus-visible:outline-none"
+								className="relative overflow-hidden group focus-visible:outline-hidden"
 								aria-label="Open image"
 							>
 								<PrismicNextImage
@@ -148,7 +148,7 @@ export function GalleryGrid({ items }: GalleryGridProps) {
 				{/* View all button */}
 				<button
 					onClick={() => setShowAll(true)}
-					className="absolute bottom-4 right-4 flex items-center gap-2 rounded bg-white px-4 py-2 text-sm font-semibold text-pg-royal shadow-md hover:bg-pg-royal hover:text-white transition-colors"
+					className="absolute bottom-4 right-4 flex items-center gap-2 rounded-sm bg-white px-4 py-2 text-sm font-semibold text-pg-royal shadow-md hover:bg-pg-royal hover:text-white transition-colors"
 				>
 					<GridIcon />
 					View all {items.length} photos
@@ -158,13 +158,13 @@ export function GalleryGrid({ items }: GalleryGridProps) {
 			{/* ── All photos overlay ────────────────────────────────── */}
 			{showAll && (
 				<div className="fixed inset-0 z-50 bg-black/95 overflow-y-auto">
-					<div className="sticky top-0 z-10 flex items-center justify-between bg-black/80 backdrop-blur-sm px-6 py-4 border-b border-white/10">
+					<div className="sticky top-0 z-10 flex items-center justify-between bg-black/80 backdrop-blur-xs px-6 py-4 border-b border-white/10">
 						<span className="text-white font-semibold">
 							{items.length} photos
 						</span>
 						<button
 							onClick={() => setShowAll(false)}
-							className="text-white/60 hover:text-white transition-colors p-1 rounded"
+							className="text-white/60 hover:text-white transition-colors p-1 rounded-sm"
 							aria-label="Close gallery"
 						>
 							<CloseIcon />
@@ -178,7 +178,7 @@ export function GalleryGrid({ items }: GalleryGridProps) {
 									setShowAll(false);
 									openLightbox(i);
 								}}
-								className="relative aspect-square overflow-hidden group focus-visible:outline-none"
+								className="relative aspect-square overflow-hidden group focus-visible:outline-hidden"
 								aria-label="Open image"
 							>
 								<PrismicNextImage
@@ -195,7 +195,7 @@ export function GalleryGrid({ items }: GalleryGridProps) {
 
 			{/* ── Lightbox ──────────────────────────────────────────── */}
 			{currentItem && (
-				<div className="fixed inset-0 z-[60] flex flex-col bg-black">
+				<div className="fixed inset-0 z-60 flex flex-col bg-black">
 					{/* Header bar */}
 					<div className="flex items-center justify-between px-4 py-3 sm:px-6 border-b border-white/10">
 						<span className="text-white/50 text-sm tabular-nums">
@@ -204,7 +204,7 @@ export function GalleryGrid({ items }: GalleryGridProps) {
 						<div className="flex items-center gap-2">
 							<button
 								onClick={handleShare}
-								className="flex items-center gap-1.5 rounded border border-white/20 px-3 py-1.5 text-sm text-white hover:bg-white/10 transition-colors"
+								className="flex items-center gap-1.5 rounded-sm border border-white/20 px-3 py-1.5 text-sm text-white hover:bg-white/10 transition-colors"
 							>
 								<ShareIcon />
 								<span>{shareStatus === "copied" ? "Copied!" : "Share"}</span>
@@ -214,14 +214,14 @@ export function GalleryGrid({ items }: GalleryGridProps) {
 									currentItem.image?.url &&
 									downloadImgixImage(currentItem.image.url)
 								}
-								className="flex items-center gap-1.5 rounded border border-white/20 px-3 py-1.5 text-sm text-white hover:bg-white/10 transition-colors"
+								className="flex items-center gap-1.5 rounded-sm border border-white/20 px-3 py-1.5 text-sm text-white hover:bg-white/10 transition-colors"
 							>
 								<DownloadIcon />
 								<span>Download</span>
 							</button>
 							<button
 								onClick={closeLightbox}
-								className="ml-1 text-white/50 hover:text-white transition-colors p-1.5 rounded"
+								className="ml-1 text-white/50 hover:text-white transition-colors p-1.5 rounded-sm"
 								aria-label="Close"
 							>
 								<CloseIcon />

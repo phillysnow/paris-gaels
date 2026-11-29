@@ -65,14 +65,14 @@ export default function TrainingLocations({ slice, context: _ctx, index, slices 
 				) : null}
 				{isFilled.keyText(primary.title) ? (
 					<div className="slice-stack mt-3 overflow-hidden pb-2">
-						<h2 className="slice-stack-inner font-display text-3xl font-bold leading-[1.2] text-pg-royal [.surface-blue_&]:text-white sm:text-4xl md:text-5xl">
+						<h2 className="slice-stack-inner font-display text-3xl font-bold leading-[1.2] text-pg-royal in-[.surface-blue]:text-white sm:text-4xl md:text-5xl">
 							{primary.title}
 						</h2>
 					</div>
 				) : null}
 				{isFilled.richText(primary.intro) ? (
 					<div className="slice-stack mx-auto mt-6 max-w-2xl overflow-hidden">
-						<div className="slice-stack-inner text-pg-royal/70 [.surface-blue_&]:text-white/80 [&_a]:text-pg-royal [&_a]:underline">
+						<div className="slice-stack-inner text-pg-royal/70 in-[.surface-blue]:text-white/80 [&_a]:text-pg-royal [&_a]:underline">
 							<PrismicRichText field={primary.intro} />
 						</div>
 					</div>
