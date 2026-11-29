@@ -17,7 +17,7 @@ const defaultComponents: JSXMapSerializer = {
     <li className="mb-1 list-disc pl-1 last:mb-0 md:pl-2">{children}</li>
   ),
   preformatted: ({ children }) => (
-    <pre className="mb-7 rounded-sm border border-pg-royal/20 bg-pg-royal/8 p-4 text-sm text-pg-royal last:mb-0 md:p-8 md:text-lg">
+    <pre className="mb-7 rounded-xs border border-pg-royal/20 bg-pg-royal/8 p-4 text-sm text-pg-royal last:mb-0 md:p-8 md:text-lg">
       <code>{children}</code>
     </pre>
   ),

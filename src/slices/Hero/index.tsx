@@ -14,7 +14,7 @@ export default function Hero({ slice, context: _ctx }: HeroProps) {
 	return (
 		<section
 			id={anchor}
-			className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden bg-pg-royal px-4 py-28 text-center"
+			className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden bg-pg-royal px-4 py-28 text-center"
 		>
 			{isFilled.image(primary.background_image) ? (
 				<>
@@ -58,13 +58,13 @@ export default function Hero({ slice, context: _ctx }: HeroProps) {
 							{isFilled.link(primary.primary_cta) ? (
 								<PrismicLink
 									field={primary.primary_cta}
-									className="inline-flex min-h-12 min-w-[12rem] items-center justify-center rounded bg-pg-red px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-red-600"
+									className="inline-flex min-h-12 min-w-48 items-center justify-center rounded-sm bg-pg-red px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-red-600"
 								/>
 							) : null}
 							{isFilled.link(primary.secondary_cta) ? (
 								<PrismicLink
 									field={primary.secondary_cta}
-									className="inline-flex min-h-12 min-w-[12rem] items-center justify-center rounded bg-white px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-pg-royal transition-colors duration-150 hover:bg-white/90"
+									className="inline-flex min-h-12 min-w-48 items-center justify-center rounded-sm bg-white px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-pg-royal transition-colors duration-150 hover:bg-white/90"
 								/>
 							) : null}
 						</div>

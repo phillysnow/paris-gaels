@@ -61,7 +61,7 @@ export default async function Page({ params }: PageProps) {
 
   return (
     <Layout locales={locales} settings={settings}>
-      <div className="border-b border-white/10 bg-pg-royal -mt-24 px-4 pb-6 pt-24 md:-mt-[5.75rem] md:pt-[7.25rem]">
+      <div className="border-b border-white/10 bg-pg-royal -mt-24 px-4 pb-6 pt-24 md:-mt-23 md:pt-29">
         <div className="mx-auto max-w-content">
           <div className="flex flex-wrap items-start gap-4">
             <div className={`mt-1.5 h-10 w-1.5 shrink-0 rounded-full ${bar}`} />
@@ -73,7 +73,7 @@ export default async function Page({ params }: PageProps) {
                   </h1>
                 ) : null}
                 {prismic.isFilled.keyText(page.data.category_badge) ? (
-                  <span className="rounded bg-white/10 px-2.5 py-1 text-sm font-medium text-white ring-1 ring-white/20">
+                  <span className="rounded-sm bg-white/10 px-2.5 py-1 text-sm font-medium text-white ring-1 ring-white/20">
                     {page.data.category_badge}
                   </span>
                 ) : null}

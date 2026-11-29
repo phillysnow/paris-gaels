@@ -38,7 +38,7 @@ function SectionHeader({ eyebrow, title }: SectionHeaderProps) {
 			) : null}
 			{title ? (
 				<div className="slice-stack mt-3 overflow-hidden pb-2">
-					<h2 className="slice-stack-inner font-display text-3xl font-bold leading-[1.2] text-pg-royal [.surface-blue_&]:text-white sm:text-4xl md:text-5xl">
+					<h2 className="slice-stack-inner font-display text-3xl font-bold leading-[1.2] text-pg-royal in-[.surface-blue]:text-white sm:text-4xl md:text-5xl">
 						{title}
 					</h2>
 				</div>
@@ -111,7 +111,7 @@ export default async function NewsShowcase({ slice, context, index, slices }: Ne
 						<div className="slice-stack-inner">
 							<Link
 								href={`/${segment}/news`}
-								className="inline-flex min-h-12 min-w-[12rem] items-center justify-center rounded bg-pg-red px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-red-600"
+								className="inline-flex min-h-12 min-w-48 items-center justify-center rounded-sm bg-pg-red px-8 py-3 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-red-600"
 							>
 								{viewAllText}
 							</Link>
