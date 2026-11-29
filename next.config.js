@@ -16,6 +16,18 @@ const legacyPageRedirects = [
   { paths: ["/en/club-calendar"], destination: "/en" },
 ];
 
+/**
+ * Old WordPress article permalinks were /{yyyy-mm-dd}/{slug}/ (FR) and
+ * /en/{yyyy-mm-dd}/{slug}/ (EN). Migrated articles kept the WP slug as their
+ * UID, so dropping the date segment gives the new URL.
+ */
+const date = ":date(\\d{4}-\\d{2}-\\d{2})";
+const legacyArticleRedirects = [
+  { source: `/${date}/:slug`, destination: "/fr/:slug", permanent: true },
+  { source: `/fr/${date}/:slug`, destination: "/fr/:slug", permanent: true },
+  { source: `/en/${date}/:slug`, destination: "/en/:slug", permanent: true },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = async () => {
   return {
@@ -34,9 +46,12 @@ const nextConfig = async () => {
       ],
     },
     async redirects() {
-      return legacyPageRedirects.flatMap(({ paths, destination }) =>
-        paths.map((source) => ({ source, destination, permanent: true })),
-      );
+      return [
+        ...legacyPageRedirects.flatMap(({ paths, destination }) =>
+          paths.map((source) => ({ source, destination, permanent: true })),
+        ),
+        ...legacyArticleRedirects,
+      ];
     },
   };
 };

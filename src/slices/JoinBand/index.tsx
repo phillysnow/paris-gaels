@@ -73,6 +73,7 @@ export default function JoinBand({ slice, context: _ctx, index, slices }: JoinBa
 							<div key={i} className={`shrink-0 ${yOffsets[i % yOffsets.length]}`}>
 								<PrismicNextImage
 									field={item.image}
+									sizes="(min-width: 640px) 480px, 420px"
 									className="h-64 w-auto border-[12px] border-blue-100 sm:h-72"
 								/>
 							</div>
@@ -83,6 +84,7 @@ export default function JoinBand({ slice, context: _ctx, index, slices }: JoinBa
 							<div key={i} className={`shrink-0 ${yOffsets[(i + 4) % yOffsets.length]}`}>
 								<PrismicNextImage
 									field={item.image}
+									sizes="(min-width: 640px) 480px, 420px"
 									className="h-64 w-auto border-[12px] border-blue-100 sm:h-72"
 								/>
 							</div>
