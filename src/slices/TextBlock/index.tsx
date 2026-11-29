@@ -65,6 +65,7 @@ export default function TextBlock({ slice, index, slices }: TextBlockProps) {
 							<div className="w-full shrink-0 lg:w-[45%]">
 								<PrismicNextImage
 									field={primary.image}
+									sizes="(min-width: 1024px) 45vw, 100vw"
 									className="h-auto w-full rounded border border-pg-royal/10 object-cover shadow-sm"
 								/>
 							</div>

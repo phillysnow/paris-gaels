@@ -173,6 +173,8 @@ export function Header({
 								<PrismicNextImage
 									field={data.header_banner}
 									alt=""
+									sizes="192px"
+									priority
 									className="max-h-14 w-auto max-w-[min(100%,12rem)] object-contain md:max-h-16"
 								/>
 							)}

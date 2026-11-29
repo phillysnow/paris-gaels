@@ -86,7 +86,8 @@ export function createLocaleRedirect(request: NextRequest): Response {
 
   let matchedKey = localeKeys[0];
   try {
-    matchedKey = match(languages, localeKeys, localeKeys[0]);
+    // match() returns canonical casing ("fr-FR"), but LOCALES keys are lowercase.
+    matchedKey = match(languages, localeKeys, localeKeys[0]).toLowerCase();
   } catch {
     matchedKey = localeKeys[0];
   }
