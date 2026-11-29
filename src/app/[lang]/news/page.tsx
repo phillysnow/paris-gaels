@@ -71,7 +71,7 @@ export default async function Page({ params }: PageProps) {
 			sectionNavItems={sectionNavItems}
 			basePath={basePath}
 		>
-			<section className="border-t border-black/[0.06] bg-white px-4 py-20 sm:py-28">
+			<section className="border-t border-black/6 bg-white px-4 py-20 sm:py-28">
 				<div className="mx-auto max-w-content text-center">
 					<p className="font-display text-base font-extrabold uppercase tracking-[0.2em] text-pg-red">
 						{copy.eyebrow}

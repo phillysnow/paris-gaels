@@ -32,7 +32,7 @@ export default async function SportsGrid({ slice, context, index, slices }: Spor
 				) : null}
 				{isFilled.keyText(primary.title) ? (
 					<div className="slice-stack mt-3 overflow-hidden pb-2">
-						<h2 className="slice-stack-inner font-display text-3xl font-bold leading-[1.2] text-pg-royal [.surface-blue_&]:text-white sm:text-4xl md:text-5xl">
+						<h2 className="slice-stack-inner font-display text-3xl font-bold leading-[1.2] text-pg-royal in-[.surface-blue]:text-white sm:text-4xl md:text-5xl">
 							{primary.title}
 						</h2>
 					</div>
@@ -61,7 +61,7 @@ export default async function SportsGrid({ slice, context, index, slices }: Spor
 											</h3>
 										) : null}
 										{isFilled.keyText(sport.data.category_badge) ? (
-											<span className="mt-2 inline-block rounded bg-pg-royal/8 px-2 py-0.5 text-xs font-medium text-pg-royal ring-1 ring-pg-royal/20">
+											<span className="mt-2 inline-block rounded-sm bg-pg-royal/8 px-2 py-0.5 text-xs font-medium text-pg-royal ring-1 ring-pg-royal/20">
 												{sport.data.category_badge}
 											</span>
 										) : null}

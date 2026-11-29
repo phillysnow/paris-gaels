@@ -42,14 +42,14 @@ export default function JoinBand({ slice, context: _ctx, index, slices }: JoinBa
 					) : null}
 					{isFilled.keyText(primary.title) ? (
 						<div className="slice-stack mt-3 overflow-hidden pb-2">
-							<h2 className="slice-stack-inner font-display text-3xl font-bold leading-[1.2] text-pg-royal [.surface-blue_&]:text-white sm:text-4xl md:text-5xl">
+							<h2 className="slice-stack-inner font-display text-3xl font-bold leading-[1.2] text-pg-royal in-[.surface-blue]:text-white sm:text-4xl md:text-5xl">
 								{primary.title}
 							</h2>
 						</div>
 					) : null}
 					{isFilled.richText(primary.description) ? (
 						<div className="slice-stack mt-6 overflow-hidden">
-							<div className="slice-stack-inner text-lg text-pg-royal/70 [.surface-blue_&]:text-white/80 [&_a]:text-pg-royal [&_a]:underline">
+							<div className="slice-stack-inner text-lg text-pg-royal/70 in-[.surface-blue]:text-white/80 [&_a]:text-pg-royal [&_a]:underline">
 								<PrismicRichText field={primary.description} />
 							</div>
 						</div>
@@ -59,7 +59,7 @@ export default function JoinBand({ slice, context: _ctx, index, slices }: JoinBa
 							<div className="slice-stack-inner">
 								<PrismicLink
 									field={primary.contact_link}
-									className="inline-flex items-center justify-center gap-2 rounded bg-pg-red px-8 py-4 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-red-600"
+									className="inline-flex items-center justify-center gap-2 rounded-sm bg-pg-red px-8 py-4 font-display text-sm font-bold uppercase tracking-wide text-white transition-colors duration-150 hover:bg-red-600"
 								/>
 							</div>
 						</div>
@@ -68,24 +68,24 @@ export default function JoinBand({ slice, context: _ctx, index, slices }: JoinBa
 			</div>
 			{hasGallery && (
 				<div className="mt-4 overflow-x-hidden py-16">
-					<div className="flex gap-20 will-change-transform [animation:marquee_70s_linear_infinite] [backface-visibility:hidden]">
+					<div className="flex gap-20 will-change-transform animate-[marquee_70s_linear_infinite] backface-hidden">
 						{row1.map((item, i) => (
 							<div key={i} className={`shrink-0 ${yOffsets[i % yOffsets.length]}`}>
 								<PrismicNextImage
 									field={item.image}
 									sizes="(min-width: 640px) 480px, 420px"
-									className="h-64 w-auto border-[12px] border-blue-100 sm:h-72"
+									className="h-64 w-auto border-12 border-blue-100 sm:h-72"
 								/>
 							</div>
 						))}
 					</div>
-					<div className="mt-16 flex gap-20 will-change-transform [animation:marquee_90s_linear_infinite] [backface-visibility:hidden]">
+					<div className="mt-16 flex gap-20 will-change-transform animate-[marquee_90s_linear_infinite] backface-hidden">
 						{row2.map((item, i) => (
 							<div key={i} className={`shrink-0 ${yOffsets[(i + 4) % yOffsets.length]}`}>
 								<PrismicNextImage
 									field={item.image}
 									sizes="(min-width: 640px) 480px, 420px"
-									className="h-64 w-auto border-[12px] border-blue-100 sm:h-72"
+									className="h-64 w-auto border-12 border-blue-100 sm:h-72"
 								/>
 							</div>
 						))}
