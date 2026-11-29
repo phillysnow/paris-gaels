@@ -264,10 +264,7 @@ type LandingPageDocumentDataSlicesSlice =
   | SportsGridSlice
   | TrainingLocationsSlice
   | NewsShowcaseSlice
-  | JoinBandSlice
-  | TextBlockSlice
-  | ImageHighlightSlice
-  | CallToActionSlice;
+  | JoinBandSlice;
 
 /**
  * Content for Landing page documents

@@ -54,7 +54,7 @@ export default async function Page({ params }: PageProps) {
 		client.getSingle("site_settings", { lang: prismicLang }).catch(() => null),
 		client.getAllByType("article", {
 			lang: prismicLang,
-			orderings: [{ field: "document.first_publication_date", direction: "asc" }],
+			orderings: [{ field: "my.article.publication_date", direction: "desc" }],
 		}),
 	]);
 
