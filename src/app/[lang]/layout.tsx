@@ -1,24 +1,15 @@
-import { Montserrat, Source_Sans_3 } from "next/font/google";
 import { PrismicPreview } from "@prismicio/next";
 import type { Metadata } from "next";
 
+import { fontVariables } from "@/app/fonts";
+import { htmlLangForSegment } from "@/i18n";
+import { siteUrl } from "@/lib/siteUrl";
 import { repositoryName } from "@/prismicio";
 
-import "./globals.css";
-
-const display = Montserrat({
-	subsets: ["latin"],
-	variable: "--font-display",
-	weight: ["600", "700", "800"],
-});
-
-const sans = Source_Sans_3({
-	subsets: ["latin"],
-	variable: "--font-sans",
-	weight: ["400", "500", "600", "700"],
-});
+import "../globals.css";
 
 export const metadata: Metadata = {
+	metadataBase: new URL(siteUrl),
 	title: {
 		default: "Paris Gaels GAA",
 		template: "%s · Paris Gaels GAA",
@@ -32,9 +23,16 @@ export const metadata: Metadata = {
 	},
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+type RootLayoutProps = {
+	children: React.ReactNode;
+	params: Promise<{ lang: string }>;
+};
+
+export default async function RootLayout({ children, params }: RootLayoutProps) {
+	const { lang } = await params;
+
 	return (
-		<html lang="fr" className={`${display.variable} ${sans.variable}`}>
+		<html lang={htmlLangForSegment(lang)} className={fontVariables}>
 			<body className="min-h-screen bg-white font-sans text-pg-royal antialiased">
 				<PrismicPreview repositoryName={repositoryName} />
 				{children}

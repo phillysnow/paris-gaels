@@ -20,6 +20,10 @@ const legacyPageRedirects = [
 const nextConfig = async () => {
   return {
     reactStrictMode: true,
+    experimental: {
+      // Root layout lives under [lang]; this lets app/global-not-found.tsx render 404s server-side.
+      globalNotFound: true,
+    },
     images: {
       remotePatterns: [
         {

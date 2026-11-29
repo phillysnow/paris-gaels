@@ -3,6 +3,7 @@ import { cache } from "react";
 import type { Metadata } from "next";
 
 import { CardShell, CardInner, formatArticleDate } from "@/components/NewsArticleCard";
+import { routeAlternates } from "@/lib/alternates";
 import { getLocales } from "@/lib/getLocales";
 import { navItemsFromSlices } from "@/lib/sectionNavFromSlices";
 import {
@@ -40,7 +41,7 @@ const pageCopy: Record<string, { titleLead: string; titleAccent: string; eyebrow
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
 	const { lang } = await params;
 	const copy = pageCopy[lang] ?? pageCopy.en;
-	return { title: copy.metaTitle };
+	return { title: copy.metaTitle, alternates: routeAlternates(lang, "/news") };
 }
 
 export default async function Page({ params }: PageProps) {
