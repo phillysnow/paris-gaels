@@ -1,0 +1,147 @@
+{
+  "id": "GameHero",
+  "type": "SharedSlice",
+  "name": "Game Hero",
+  "description": "",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "docURL": "",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow",
+            "placeholder": "Gaelic Football · Hurling · Camogie · Gaelic Handball"
+          }
+        },
+        "heading": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Heading",
+            "single": "heading1,strong,em"
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Description",
+            "multi": "paragraph,strong,em,hyperlink"
+          }
+        },
+        "home_team": {
+          "type": "Text",
+          "config": {
+            "label": "Scoreboard: home team"
+          }
+        },
+        "away_team": {
+          "type": "Text",
+          "config": {
+            "label": "Scoreboard: away team"
+          }
+        },
+        "sponsor_board": {
+          "type": "Text",
+          "config": {
+            "label": "Crossbar sponsor board text"
+          }
+        },
+        "pitch_text": {
+          "type": "Text",
+          "config": {
+            "label": "Text painted on the grass"
+          }
+        },
+        "shot_label": {
+          "type": "Text",
+          "config": {
+            "label": "Shot button label"
+          }
+        },
+        "swipe_hint": {
+          "type": "Text",
+          "config": {
+            "label": "Swipe hint"
+          }
+        },
+        "message_prompt": {
+          "type": "Text",
+          "config": {
+            "label": "Message: before shooting"
+          }
+        },
+        "message_point": {
+          "type": "Text",
+          "config": {
+            "label": "Message: point scored"
+          }
+        },
+        "message_goal": {
+          "type": "Text",
+          "config": {
+            "label": "Message: goal scored"
+          }
+        },
+        "message_wide": {
+          "type": "Text",
+          "config": {
+            "label": "Message: wide"
+          }
+        },
+        "message_short": {
+          "type": "Text",
+          "config": {
+            "label": "Message: dropped short"
+          }
+        },
+        "message_weak": {
+          "type": "Text",
+          "config": {
+            "label": "Message: swipe too small"
+          }
+        },
+        "rewards": {
+          "type": "Group",
+          "config": {
+            "label": "Rewards (shown in turn after each score)",
+            "repeat": true,
+            "fields": {
+              "eyebrow": {
+                "type": "Text",
+                "config": {
+                  "label": "Eyebrow"
+                }
+              },
+              "heading": {
+                "type": "Text",
+                "config": {
+                  "label": "Heading"
+                }
+              },
+              "description": {
+                "type": "StructuredText",
+                "config": {
+                  "label": "Description",
+                  "multi": "paragraph,strong,em"
+                }
+              },
+              "cta": {
+                "type": "Link",
+                "config": {
+                  "label": "Cta",
+                  "allowText": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "PageHero",
+  "type": "SharedSlice",
+  "name": "Page Hero",
+  "description": "",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "docURL": "",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "line": {
+          "type": "Select",
+          "config": {
+            "label": "Line",
+            "options": [
+              "red",
+              "yellow",
+              "green",
+              "blue"
+            ],
+            "default_value": "red"
+          }
+        },
+        "eyebrow": {
+          "type": "Text",
+          "config": {
+            "label": "Eyebrow"
+          }
+        },
+        "heading": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Heading",
+            "single": "heading1,strong,em"
+          }
+        },
+        "description": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Description",
+            "multi": "paragraph,strong,em,hyperlink"
+          }
+        },
+        "cta": {
+          "type": "Link",
+          "config": {
+            "label": "Cta",
+            "allowText": true,
+            "repeat": true
+          }
+        },
+        "image": {
+          "type": "Image",
+          "config": {
+            "label": "Image"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 const linkClass =
-	"rounded-md bg-pg-red px-5 py-2.5 font-display text-sm font-bold text-white shadow-md shadow-pg-red/25 transition hover:bg-red-600";
+	"rounded-full bg-pg-red px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white hover:text-pg-navy";
 
 /**
  * Rendered for every 404. The site's root layout lives under [lang], and Next 15
@@ -20,11 +20,11 @@ const linkClass =
 export default function GlobalNotFound() {
 	return (
 		<html lang="fr" className={fontVariables}>
-			<body className="min-h-screen bg-white font-sans text-pg-royal antialiased">
+			<body className="min-h-screen bg-pg-navy font-sans text-white antialiased">
 				<main className="flex min-h-screen flex-col items-center justify-center gap-12 px-4 text-center">
 					<section>
-						<h1 className="font-display text-3xl font-bold text-pg-royal">Page introuvable</h1>
-						<p className="mt-4 text-pg-royal/70">Cette page n'existe pas ou a été déplacée.</p>
+						<h1 className="type-display text-6xl">Page introuvable</h1>
+						<p className="mt-4 text-pg-mist">Cette page n'existe pas ou a été déplacée.</p>
 						<p className="mt-8">
 							<Link href="/fr" className={linkClass}>
 								Retour à l'accueil
@@ -32,8 +32,8 @@ export default function GlobalNotFound() {
 						</p>
 					</section>
 					<section lang="en-GB">
-						<h2 className="font-display text-3xl font-bold text-pg-royal">Page not found</h2>
-						<p className="mt-4 text-pg-royal/70">This page doesn't exist or has been moved.</p>
+						<h2 className="type-display text-6xl">Page not found</h2>
+						<p className="mt-4 text-pg-mist">This page doesn't exist or has been moved.</p>
 						<p className="mt-8">
 							<Link href="/en" className={linkClass}>
 								Back to home

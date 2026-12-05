@@ -33,7 +33,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
 
 	return (
 		<html lang={htmlLangForSegment(lang)} className={fontVariables}>
-			<body className="min-h-screen bg-white font-sans text-pg-royal antialiased">
+			<body className="min-h-screen bg-pg-navy font-sans text-white antialiased">
 				<PrismicPreview repositoryName={repositoryName} />
 				{children}
 			</body>

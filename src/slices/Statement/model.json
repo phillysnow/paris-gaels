@@ -1,0 +1,45 @@
+{
+  "id": "Statement",
+  "type": "SharedSlice",
+  "name": "Statement",
+  "description": "",
+  "variations": [
+    {
+      "id": "default",
+      "name": "Default",
+      "description": "Default",
+      "docURL": "",
+      "version": "initial",
+      "imageUrl": "",
+      "primary": {
+        "heading": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Heading",
+            "single": "heading2,strong,em"
+          }
+        },
+        "body": {
+          "type": "StructuredText",
+          "config": {
+            "label": "Body",
+            "multi": "paragraph,strong,em,hyperlink"
+          }
+        },
+        "theme": {
+          "type": "Select",
+          "config": {
+            "label": "Theme",
+            "options": [
+              "blue",
+              "navy",
+              "red"
+            ],
+            "default_value": "blue"
+          }
+        }
+      },
+      "items": {}
+    }
+  ]
+}

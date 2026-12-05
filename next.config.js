@@ -1,31 +1,31 @@
 /**
- * Old WordPress pages that were folded into the one-page homepage.
- * Each entry covers the legacy WP URL and the equivalent path under the new
- * locale prefix, and points at the matching homepage section anchor.
+ * Old URLs (the WordPress site and the previous Next.js site) mapped onto the
+ * rebuilt site: the homepage game plus one page per audience.
  */
 const legacyPageRedirects = [
   // French (WP served FR at the root)
-  { paths: ["/entrainements", "/fr/entrainements"], destination: "/fr#Training" },
-  { paths: ["/contact-fr", "/fr/contact-fr"], destination: "/fr#Join" },
-  { paths: ["/calendrier", "/fr/calendrier"], destination: "/fr" },
-  { paths: ["/plan-du-site", "/fr/plan-du-site"], destination: "/fr" },
+  { paths: ["/entrainements", "/fr/entrainements"], destination: "/fr/jouer" },
+  { paths: ["/contact-fr", "/fr/contact-fr"], destination: "/fr#doors" },
+  { paths: ["/calendrier", "/fr/calendrier", "/plan-du-site", "/fr/plan-du-site"], destination: "/fr" },
   // English (WP served EN under /en)
-  { paths: ["/en/home"], destination: "/en" },
-  { paths: ["/en/training"], destination: "/en#Training" },
-  { paths: ["/en/contact-en"], destination: "/en#Join" },
-  { paths: ["/en/club-calendar"], destination: "/en" },
+  { paths: ["/en/home", "/en/club-calendar"], destination: "/en" },
+  { paths: ["/en/training"], destination: "/en/play" },
+  { paths: ["/en/contact-en"], destination: "/en#doors" },
+  // Previous Next.js site: news and sport pages were retired in the rebuild
+  { paths: ["/fr/news", "/fr/sports/:uid"], destination: "/fr/jouer" },
+  { paths: ["/en/news", "/en/sports/:uid"], destination: "/en/play" },
 ];
 
 /**
  * Old WordPress article permalinks were /{yyyy-mm-dd}/{slug}/ (FR) and
- * /en/{yyyy-mm-dd}/{slug}/ (EN). Migrated articles kept the WP slug as their
- * UID, so dropping the date segment gives the new URL.
+ * /en/{yyyy-mm-dd}/{slug}/ (EN). Articles are not part of the rebuilt site, so
+ * they land on the homepage of their language.
  */
 const date = ":date(\\d{4}-\\d{2}-\\d{2})";
 const legacyArticleRedirects = [
-  { source: `/${date}/:slug`, destination: "/fr/:slug", permanent: true },
-  { source: `/fr/${date}/:slug`, destination: "/fr/:slug", permanent: true },
-  { source: `/en/${date}/:slug`, destination: "/en/:slug", permanent: true },
+  { source: `/${date}/:slug`, destination: "/fr", permanent: true },
+  { source: `/fr/${date}/:slug`, destination: "/fr", permanent: true },
+  { source: `/en/${date}/:slug`, destination: "/en", permanent: true },
 ];
 
 /** @type {import('next').NextConfig} */

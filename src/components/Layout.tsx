@@ -1,43 +1,34 @@
-import clsx from "clsx";
-import type * as prismic from "@prismicio/client";
+import type { Content } from "@prismicio/client";
 
-import { Header } from "./Header";
 import { Footer } from "./Footer";
+import { Header } from "./Header";
 
-interface LayoutProps {
-  locales: Array<{ lang: string; lang_name: string; url: string | null }>;
-  settings: prismic.PrismicDocument | null;
-  sectionNavItems?: { anchor: string }[];
-  basePath?: string;
-  overlayOnHero?: boolean;
-  children: React.ReactNode;
-}
+export type LocaleLink = {
+	lang: string;
+	/** URL segment, e.g. "fr". */
+	segment: string;
+	/** BCP 47 tag, e.g. "fr-FR". */
+	hreflang: string;
+	/** Language name from the Prismic repository, e.g. "French". */
+	name: string;
+	url: string;
+};
 
-export function Layout({
-	locales,
-	settings,
-	sectionNavItems = [],
-	basePath = "",
-	overlayOnHero = false,
-	children,
-}: LayoutProps) {
+type LayoutProps = {
+	settings: Content.SettingsDocument | null;
+	/** Links to this page in the other languages. */
+	locales: LocaleLink[];
+	homeHref: string;
+	overlayHeader?: boolean;
+	children: React.ReactNode;
+};
+
+export function Layout({ settings, locales, homeHref, overlayHeader = false, children }: LayoutProps) {
 	return (
-		<div className="text-pg-royal">
-			<Header
-				locales={locales}
-				settings={settings}
-				sectionNavItems={sectionNavItems}
-				basePath={basePath}
-				overlayOnHero={overlayOnHero}
-			/>
-			<main
-				className={clsx(
-					!overlayOnHero && "pt-24 md:pt-23",
-				)}
-			>
-				{children}
-			</main>
+		<>
+			<Header settings={settings} locales={locales} homeHref={homeHref} overlay={overlayHeader} />
+			<main className={overlayHeader ? "relative" : undefined}>{children}</main>
 			<Footer settings={settings} />
-		</div>
+		</>
 	);
 }

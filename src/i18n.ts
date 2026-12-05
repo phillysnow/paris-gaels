@@ -2,31 +2,12 @@ import { match } from "@formatjs/intl-localematcher";
 import Negotiator from "negotiator";
 import type { NextRequest } from "next/server";
 
-const LOCALES: Record<string, string> = {
-  "en-gb": "en",
-  "fr-fr": "fr",
-};
+import { LOCALES, escapeRegExp, rewriteLocaleInPath } from "./lib/locales";
 
-function escapeRegExp(string: string): string {
-  return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
+export { rewriteLocaleInPath };
 
 export function urlSegmentForPrismicLang(prismicLang: string): string | undefined {
   return LOCALES[prismicLang];
-}
-
-export function rewriteLocaleInPath(path: string): string {
-  if (!path || typeof path !== "string") return path;
-  try {
-    if (/^https?:\/\//i.test(path)) {
-      const u = new URL(path);
-      u.pathname = rewriteLocalePathname(u.pathname);
-      return u.toString();
-    }
-    return rewriteLocalePathname(path);
-  } catch {
-    return path;
-  }
 }
 
 export function prismicDocumentHrefForApp(url: string | null | undefined): string {
@@ -34,16 +15,6 @@ export function prismicDocumentHrefForApp(url: string | null | undefined): strin
   const rewritten = rewriteLocaleInPath(url);
   if (!rewritten || typeof rewritten !== "string") return "#";
   return rewritten;
-}
-
-function rewriteLocalePathname(pathname: string): string {
-  for (const [prismicLang, segment] of Object.entries(LOCALES)) {
-    const re = new RegExp(`^/${escapeRegExp(prismicLang)}(?=/|$)`, "i");
-    if (re.test(pathname)) {
-      return pathname.replace(re, `/${segment}`);
-    }
-  }
-  return pathname;
 }
 
 export function redirectLegacyLocalePrefix(request: NextRequest): Response | null {

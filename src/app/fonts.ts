@@ -1,15 +1,16 @@
-import { Montserrat, Source_Sans_3 } from "next/font/google";
+import { Big_Shoulders, Inter } from "next/font/google";
 
-export const display = Montserrat({
+export const display = Big_Shoulders({
 	subsets: ["latin"],
-	variable: "--font-montserrat",
-	weight: ["600", "700", "800"],
+	variable: "--font-big-shoulders",
+	axes: ["opsz"],
+	// next/font has no fallback metrics for Big Shoulders yet.
+	adjustFontFallback: false,
 });
 
-export const sans = Source_Sans_3({
+export const sans = Inter({
 	subsets: ["latin"],
-	variable: "--font-source-sans",
-	weight: ["400", "500", "600", "700"],
+	variable: "--font-inter",
 });
 
 export const fontVariables = `${display.variable} ${sans.variable}`;
