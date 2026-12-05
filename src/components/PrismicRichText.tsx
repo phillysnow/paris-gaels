@@ -1,34 +1,23 @@
-import { PrismicNextLink } from "@prismicio/next";
+import { Link as PrismicNextLink } from "@/components/Link";
 import { PrismicRichText as BasePrismicRichText } from "@prismicio/react";
 import type { JSXMapSerializer, PrismicRichTextProps } from "@prismicio/react";
 
 const defaultComponents: JSXMapSerializer = {
-  paragraph: ({ children }) => <p className="mb-7 last:mb-0">{children}</p>,
-  oList: ({ children }) => (
-    <ol className="mb-7 pl-4 last:mb-0 md:pl-6">{children}</ol>
-  ),
-  oListItem: ({ children }) => (
-    <li className="mb-1 list-decimal pl-1 last:mb-0 md:pl-2">{children}</li>
-  ),
-  list: ({ children }) => (
-    <ul className="mb-7 pl-4 last:mb-0 md:pl-6">{children}</ul>
-  ),
+  paragraph: ({ children }) => <p className="mb-5 last:mb-0">{children}</p>,
+  list: ({ children }) => <ul className="mb-5 flex flex-col gap-3 last:mb-0">{children}</ul>,
   listItem: ({ children }) => (
-    <li className="mb-1 list-disc pl-1 last:mb-0 md:pl-2">{children}</li>
+    <li className="flex gap-3">
+      <span aria-hidden className="font-extrabold text-pg-red-soft">
+        →
+      </span>
+      <span>{children}</span>
+    </li>
   ),
-  preformatted: ({ children }) => (
-    <pre className="mb-7 rounded-xs border border-pg-royal/20 bg-pg-royal/8 p-4 text-sm text-pg-royal last:mb-0 md:p-8 md:text-lg">
-      <code>{children}</code>
-    </pre>
-  ),
-  strong: ({ children }) => (
-    <strong className="font-semibold">{children}</strong>
-  ),
+  oList: ({ children }) => <ol className="mb-5 list-decimal pl-5 last:mb-0">{children}</ol>,
+  oListItem: ({ children }) => <li className="mb-1 pl-1">{children}</li>,
+  strong: ({ children }) => <strong className="font-bold text-white">{children}</strong>,
   hyperlink: ({ children, node }) => (
-    <PrismicNextLink
-      field={node.data}
-      className="underline decoration-1 underline-offset-2"
-    >
+    <PrismicNextLink field={node.data} className="underline decoration-1 underline-offset-3 hover:text-pg-red-soft">
       {children}
     </PrismicNextLink>
   ),
@@ -37,10 +26,5 @@ const defaultComponents: JSXMapSerializer = {
 type Props = PrismicRichTextProps & { components?: JSXMapSerializer };
 
 export function PrismicRichText({ components, ...props }: Props) {
-  return (
-    <BasePrismicRichText
-      components={{ ...defaultComponents, ...components }}
-      {...props}
-    />
-  );
+  return <BasePrismicRichText components={{ ...defaultComponents, ...components }} {...props} />;
 }

@@ -1,77 +1,81 @@
 @import 'tailwindcss';
 
-@plugin '@tailwindcss/typography';
-
 @theme {
-  --color-pg-royal: #0d529f;
-  --color-pg-red: #e52d2f;
-  --color-pg-card: #ffffff;
+  --color-pg-night: #050816;
+  --color-pg-navy: #070d24;
+  --color-pg-deep: #0b1330;
+  --color-pg-panel: #101a40;
+  --color-pg-panel-2: #131e4a;
+  --color-pg-rule: #1c2650;
+  --color-pg-rule-2: #2a3570;
+  --color-pg-red: #e3262e;
+  --color-pg-red-soft: #ff6b72;
+  --color-pg-royal: #1f4fa8;
+  --color-pg-gold: #f2b705;
+  --color-pg-green: #187547;
+  --color-pg-mist: #c9d1ee;
+  --color-pg-mist-2: #8e99c4;
+  --color-pg-amber: #ffb020;
 
-  --font-display: var(--font-montserrat), system-ui, sans-serif;
-  --font-sans: var(--font-source-sans), system-ui, sans-serif;
+  --font-display: var(--font-big-shoulders), Impact, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
 
-  --container-content: 90rem;
-}
-
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
-  *,
-  ::after,
-  ::before,
-  ::backdrop,
-  ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
-  }
-}
-
-@layer utilities {
-  @keyframes marquee {
-    from {
-      transform: translate3d(0, 0, 0);
-    }
-    to {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
-
-  @keyframes marquee-reverse {
-    from {
-      transform: translate3d(-50%, 0, 0);
-    }
-    to {
-      transform: translate3d(0, 0, 0);
-    }
-  }
+  --container-site: 82.5rem;
 }
 
 @layer base {
-	html {
-		scroll-behavior: smooth;
-		/* Explicit light scheme — avoids Firefox/Android treating the page as dark-themed and skewing backgrounds/UI chrome */
-		color-scheme: light;
-		/* Fixed header overlap for in-page #anchors */
-		scroll-padding-top: 6rem;
-	}
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    scroll-padding-top: 1.5rem;
+  }
 
-	/* Tailwind v4 dropped v3's pointer cursor on buttons; keep it. */
-	button:not(:disabled),
-	[role="button"]:not(:disabled) {
-		cursor: pointer;
-	}
+  body {
+    background-color: var(--color-pg-navy);
+    color: #fff;
+  }
 
-	::selection {
-		background-color: rgb(13 82 159 / 0.28);
-		color: #fff;
-	}
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
 
-	p {
-		font-weight: 600;
-	}
+  ::selection {
+    background-color: var(--color-pg-red);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+}
+
+@utility type-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+}
+
+@utility type-eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+@utility twinkle {
+  animation: twinkle 0.55s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .twinkle { animation: none; opacity: 0.8; }
 }

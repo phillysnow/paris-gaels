@@ -22,13 +22,13 @@ export default function NotFound() {
 	const t = copy[lang];
 
 	return (
-		<div className="flex min-h-screen flex-col items-center justify-center bg-white px-4 text-center">
-			<h1 className="font-display text-3xl font-bold text-pg-royal">{t.title}</h1>
-			<p className="mt-4 text-pg-royal/70">{t.body}</p>
+		<div className="flex min-h-screen flex-col items-center justify-center bg-pg-navy px-4 text-center">
+			<h1 className="type-display text-6xl">{t.title}</h1>
+			<p className="mt-4 text-pg-mist">{t.body}</p>
 			<p className="mt-8">
 				<Link
 					href={`/${lang}`}
-					className="rounded-md bg-pg-red px-5 py-2.5 font-display text-sm font-bold text-white shadow-md shadow-pg-red/25 transition hover:bg-red-600"
+					className="rounded-full bg-pg-red px-6 py-3.5 text-sm font-bold text-white transition hover:bg-white hover:text-pg-navy"
 				>
 					{t.cta}
 				</Link>

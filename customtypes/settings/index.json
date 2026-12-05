@@ -1,0 +1,59 @@
+{
+  "id": "settings",
+  "label": "Settings",
+  "repeatable": false,
+  "status": true,
+  "format": "custom",
+  "json": {
+    "Main": {
+      "site_name": {
+        "type": "Text",
+        "config": {
+          "label": "Site Name"
+        }
+      },
+      "navigation": {
+        "type": "Link",
+        "config": {
+          "label": "Navigation",
+          "allowText": true,
+          "repeat": true
+        }
+      },
+      "skip_link": {
+        "type": "Link",
+        "config": {
+          "label": "Skip-the-game link",
+          "allowText": true
+        }
+      },
+      "footer_tagline": {
+        "type": "Text",
+        "config": {
+          "label": "Footer Tagline"
+        }
+      },
+      "contact_email": {
+        "type": "Text",
+        "config": {
+          "label": "Contact Email"
+        }
+      },
+      "social_links": {
+        "type": "Link",
+        "config": {
+          "label": "Social Links",
+          "allowText": true,
+          "allowTargetBlank": true,
+          "repeat": true
+        }
+      },
+      "footer_note": {
+        "type": "Text",
+        "config": {
+          "label": "Footer Note"
+        }
+      }
+    }
+  }
+}

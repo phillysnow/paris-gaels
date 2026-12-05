@@ -1,45 +1,53 @@
-# Prismic Agentic Migration Starter
+# Paris Gaels GAA
 
-> **Full documentation:** [prismic.io/docs/migration#agentic-migration](https://prismic.io/docs/migration#agentic-migration)
+The website of Paris Gaels GAA: Gaelic football, hurling, camogie and Gaelic handball in Paris since 1995.
 
-This starter uses AI-powered agents to help you migrate content from your existing CMS (e.g. WordPress, Contentful, Storyblok) into Prismic. The agents run inside your AI coding tool (Cursor or Claude Code) and walk you through the process step by step.
+The site has one job: show who the club is to three audiences.
 
-## Prerequisites
+- **New players** → the Play page (`/fr/jouer`, `/en/play`)
+- **Sponsors** → the Sponsor page (`/fr/sponsoriser`, `/en/sponsor`)
+- **Mairies and sports associations with pitches** → the Pitches page (`/fr/terrains`, `/en/pitches`)
 
-- **Node.js** >= 20
-- **Cursor** or **Claude Code** installed
-- A **Prismic repository** ready to receive the migrated content
+The homepage is a game: visitors swipe a sliotar over the bar under the Eiffel Tower, and each score reveals one of the three audiences.
 
-## Setup
+## Stack
 
+- [Next.js](https://nextjs.org) (App Router) with Tailwind CSS v4
+- [Prismic](https://prismic.io) for all content, in French (`fr-fr`, master) and English (`en-gb`)
+
+## Develop
+
+```bash
+npm install
+npm run dev
 ```
-npx @slicemachine/init@latest --starter agentic-migration-starter
+
+```bash
+npm test
 ```
 
-## Running the Migration
+## Content model
 
-Open this directory in Cursor or Claude Code, then run the three agents in order:
+| Type | Kind | Route | Slices |
+| --- | --- | --- | --- |
+| `home` | Page type, single | `/:lang` | GameHero, Doors, Statement, PhotoStrip, CtaBand |
+| `page` | Page type, repeatable | `/:lang/:uid` | PageHero, LineSteps, Sports, Venues, Packages, Stats, PitchSpec, Statement, PhotoStrip, CtaBand |
+| `settings` | Custom type, single | – | – |
 
-### 1. `/export-and-analyze`
+Each audience rides its own Métro "line" colour: red (play), yellow (sponsor), green (pitches). Slices with a `line` field pick it up.
 
-Exports all content from your source CMS and analyzes both the content structure and your live website. The agent asks for your CMS credentials and website URL, then walks you through each phase.
+Models live in `customtypes/` and `src/slices/*/model.json`. Change them with the Prismic CLI and push:
 
-### 2. `/bootstrap-models`
+```bash
+npx prismic login
+```
 
-Reads the analysis outputs and uses the Prismic CLI to create custom types and slices for your Prismic repository. You can iterate on the models until you're satisfied, then push them from Slice Machine (`npm run slicemachine`).
+```bash
+npx prismic push
+```
 
-### 3. `/script-migration`
+`push` only adds and updates models. It never deletes remote ones unless you pass `--delete`.
 
-Orchestrates the full migration: planning, script generation, per-type conversion with dry validation, test migration, human review, and full execution. The agent maintains a progress file so you can stop and resume at any time.
+## The homepage game
 
-Review migrated content at: `https://your-repo-name.prismic.io/builder/migration`
-
-## Project Structure
-
-| Path             | Description                                                               |
-| ---------------- | ------------------------------------------------------------------------- |
-| `./export/`      | Exported content and analysis documents                                   |
-| `./scripts/`     | Scripts written by the agents (including converters and migration runner) |
-| `./migration/`   | Migration plan, progress tracker, state file, and per-type reports        |
-| `./customtypes/` | Prismic custom type definitions                                           |
-| `./slices/`      | Prismic slice definitions                                                 |
+`src/slices/GameHero/` holds the game. `scene.ts` has the geometry and scoring rules (and its tests), `Game.tsx` the interactive SVG. Scores are shared through `src/lib/score.ts`, so the Doors slice below the game can light up as visitors score. All the game's words (messages, scoreboard, rewards) are editable in Prismic.
