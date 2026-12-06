@@ -93,6 +93,55 @@ export function buildScenery() {
 	return { stars, skyline, windows, sparkles, bands };
 }
 
+/** How far the net runs back behind the goal line, in world units. */
+export const NET_DEPTH = 0.18;
+
+/**
+ * The goal: straight uprights, a plain crossbar and a net that runs back from
+ * the crossbar to a bar on the ground, as on a real Gaelic pitch.
+ */
+export function buildGoal() {
+	const { halfWidth: w, crossbar: bar, top } = POSTS;
+	const back = 1 + NET_DEPTH;
+	const at = (x: number, y: number, z: number) => {
+		const p = project({ x, y, z });
+		return `${+p.X.toFixed(1)} ${+p.Y.toFixed(1)}`;
+	};
+
+	let net = "";
+	// Back of the net, from the crossbar down to the back bar
+	for (let i = 1; i < 8; i++) {
+		const t = i / 8;
+		net += `M${at(-w, bar * (1 - t), 1 + NET_DEPTH * t)} L${at(w, bar * (1 - t), 1 + NET_DEPTH * t)} `;
+	}
+	for (let i = 1; i < 20; i++) {
+		const x = -w + (2 * w * i) / 20;
+		net += `M${at(x, bar, 1)} L${at(x, 0, back)} `;
+	}
+	// Side nets, from each post back to its corner
+	for (const x of [-w, w]) {
+		for (let i = 1; i < 5; i++) net += `M${at(x, (bar * i) / 5, 1)} L${at(x, 0, back)} `;
+		for (let i = 1; i < 4; i++) {
+			const t = i / 4;
+			net += `M${at(x, 0, 1 + NET_DEPTH * t)} L${at(x, bar * (1 - t), 1 + NET_DEPTH * t)} `;
+		}
+	}
+	// Along the ground
+	for (let i = 1; i < 3; i++) net += `M${at(-w, 0, 1 + (NET_DEPTH * i) / 3)} L${at(w, 0, 1 + (NET_DEPTH * i) / 3)} `;
+
+	const left = project({ x: -w, y: top, z: 1 });
+	const right = project({ x: w, y: top, z: 1 });
+	return {
+		net: net.trim(),
+		/** The back bar and the two stays that hold the net out. */
+		frame: `M${at(-w, 0, back)} L${at(w, 0, back)} M${at(-w, bar, 1)} L${at(-w, 0, back)} M${at(w, bar, 1)} L${at(w, 0, back)}`,
+		uprights: [left.X, right.X],
+		top: left.Y,
+		ground: left.ground,
+		crossbar: project({ x: w, y: bar, z: 1 }).Y,
+	};
+}
+
 /** The tower's outline, centred on TOWER_X. */
 export function towerPath(cx = TOWER_X): string {
 	const p = (dx: number, y: number) => `${cx + dx} ${y}`;

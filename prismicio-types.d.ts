@@ -546,16 +546,6 @@ export interface GameHeroSliceDefaultPrimary {
 	away_team: prismic.KeyTextField;
 	
 	/**
-	 * Crossbar sponsor board text field in *Game Hero → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: GameHero.default.primary.sponsor_board
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	sponsor_board: prismic.KeyTextField;
-	
-	/**
 	 * Text painted on the grass field in *Game Hero → Default → Primary*
 	 *
 	 * - **Field Type**: Text

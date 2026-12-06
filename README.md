@@ -8,7 +8,7 @@ The site has one job: show who the club is to three audiences.
 - **Sponsors** → the Sponsor page (`/fr/sponsoriser`, `/en/sponsor`)
 - **Mairies and sports associations with pitches** → the Pitches page (`/fr/terrains`, `/en/pitches`)
 
-The homepage is a game: visitors swipe a sliotar over the bar under the Eiffel Tower, and each score reveals one of the three audiences.
+The homepage is a game: visitors kick a Gaelic football over the bar under the Eiffel Tower, and each score reveals one of the three audiences.
 
 ## Stack
 
@@ -50,4 +50,4 @@ npx prismic push
 
 ## The homepage game
 
-`src/slices/GameHero/` holds the game. `scene.ts` has the geometry and scoring rules (and its tests), `Game.tsx` the interactive SVG. Scores are shared through `src/lib/score.ts`, so the Doors slice below the game can light up as visitors score. All the game's words (messages, scoreboard, rewards) are editable in Prismic.
+`src/slices/GameHero/` holds the game. `scene.ts` has the pitch and goal geometry and the scoring rules, `football.ts` the 3D panel layout of the O'Neill's ball (both with tests), and `Game.tsx` the interactive SVG. Scores are shared through `src/lib/score.ts`, so the Doors slice below the game can light up as visitors score. All the game's words (messages, scoreboard, rewards) are editable in Prismic.
