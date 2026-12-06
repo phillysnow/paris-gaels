@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { POSTS, buildScenery, judgeAtPosts, project, swipeToVelocity } from "./scene";
+import { POSTS, buildGoal, buildScenery, judgeAtPosts, project, swipeToVelocity } from "./scene";
 
 describe("judgeAtPosts", () => {
 	it("scores a point over the bar between the posts", () => {
@@ -27,6 +27,17 @@ describe("swipeToVelocity", () => {
 	it("turns a longer upward swipe into a higher shot, capped", () => {
 		expect(swipeToVelocity(0, 240).y).toBeCloseTo(1);
 		expect(swipeToVelocity(0, 5000).y).toBe(2.4);
+	});
+});
+
+describe("buildGoal", () => {
+	it("stands straight uprights where the ball is judged, with the crossbar at the scoring height", () => {
+		const goal = buildGoal();
+		const bar = project({ x: POSTS.halfWidth, y: POSTS.crossbar, z: 1 });
+		expect(goal.uprights).toEqual([1600 - bar.X, bar.X]);
+		expect(goal.crossbar).toBeCloseTo(bar.Y);
+		expect(goal.ground).toBeGreaterThan(goal.crossbar);
+		expect(goal.top).toBeLessThan(goal.crossbar);
 	});
 });
 

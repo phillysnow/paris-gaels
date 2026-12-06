@@ -8,12 +8,14 @@ import { Link as PrismicNextLink } from "@/components/Link";
 import { PrismicRichText } from "@/components/PrismicRichText";
 import { formatScore, scoreStore, useScore } from "@/lib/score";
 
+import { Ball } from "./Ball";
 import {
 	BALL_RADIUS,
 	FORWARD_SPEED,
 	GRAVITY,
 	REST,
 	TOWER_X,
+	buildGoal,
 	buildScenery,
 	judgeAtPosts,
 	project,
@@ -38,6 +40,7 @@ const FALLBACK = {
 
 export function Game({ fields, children }: { fields: Fields; children?: React.ReactNode }) {
 	const scenery = useMemo(buildScenery, []);
+	const goal = useMemo(buildGoal, []);
 	const score = useScore();
 
 	const [ball, setBall] = useState<Vec>(REST);
@@ -128,6 +131,7 @@ export function Game({ fields, children }: { fields: Fields; children?: React.Re
 				if (f.judged && f.after > 1.4) {
 					flight.current = null;
 					setBall(REST);
+					setSpin(0);
 					return;
 				}
 				setBall({ ...b });
@@ -182,9 +186,8 @@ export function Game({ fields, children }: { fields: Fields; children?: React.Re
 	const ballMarkup = (
 		<>
 			<ellipse cx={g.X} cy={g.ground} rx={r * 1.1} ry={r * 0.3} fill="#000" opacity={0.35} />
-			<g transform={`translate(${p.X.toFixed(1)} ${p.Y.toFixed(1)}) rotate(${(spin % 360).toFixed(0)})`}>
-				<circle r={r} fill="#F4F1EA" stroke="#C9C2B3" strokeWidth={1} />
-				<ellipse rx={r * 0.92} ry={r * 0.32} fill="none" stroke="#C0392B" strokeWidth={r * 0.1} />
+			<g transform={`translate(${p.X.toFixed(1)} ${p.Y.toFixed(1)})`}>
+				<Ball r={r} spin={spin % 360} />
 			</g>
 		</>
 	);
@@ -217,9 +220,11 @@ export function Game({ fields, children }: { fields: Fields; children?: React.Re
 							<stop offset="0" stopColor="#F6C25B" stopOpacity={0.45} />
 							<stop offset="1" stopColor="#F6C25B" stopOpacity={0} />
 						</radialGradient>
-						<pattern id="pg-net" patternUnits="userSpaceOnUse" width="14" height="14">
-							<path d="M0 0 L14 0 M0 0 L0 14" stroke="#fff" strokeOpacity={0.28} strokeWidth={1.5} />
-						</pattern>
+						<radialGradient id="pg-ball-shade" cx="0.38" cy="0.32" r="0.75">
+							<stop offset="0" stopColor="#fff" stopOpacity={0} />
+							<stop offset="0.65" stopColor="#3A4466" stopOpacity={0.06} />
+							<stop offset="1" stopColor="#3A4466" stopOpacity={0.38} />
+						</radialGradient>
 					</defs>
 
 					{/* Sky, stars and the tower */}
@@ -269,22 +274,20 @@ export function Game({ fields, children }: { fields: Fields; children?: React.Re
 						</text>
 					)}
 
+					{/* The net runs back behind the goal line, so a ball past the line is drawn over it but behind the posts */}
+					<path d={goal.net} fill="none" stroke="#fff" strokeOpacity={0.32} strokeWidth={1.2} />
+					<path d={goal.frame} fill="none" stroke="#DCE3F5" strokeWidth={3.5} strokeLinecap="round" />
+
 					{ball.z > 1 && ballMarkup}
 
-					{/* Goalposts: the legs splay like the tower's */}
-					<polygon points="660,487 940,487 970,587 630,587" fill="url(#pg-net)" />
-					<path d="M630 587 Q648 530 660 487 M970 587 Q952 530 940 487" fill="none" stroke="#fff" strokeWidth={9} strokeLinecap="round" />
-					<path d="M664 570 Q800 500 936 570" fill="none" stroke="#E8A93A" strokeOpacity={0.7} strokeWidth={3} />
-					<rect x="655" y="187" width="10" height="300" fill="#fff" />
-					<rect x="935" y="187" width="10" height="300" fill="#fff" />
-					<polygon points="665,190 700,200 665,212" fill="#E3262E" />
-					<polygon points="945,190 980,200 945,212" fill="#E3262E" />
-					<rect x="650" y="476" width="300" height="22" fill="#E3262E" />
-					{fields.sponsor_board && (
-						<text x="800" y="492" textAnchor="middle" style={{ fontFamily: "var(--font-sans)" }} fontWeight={700} fontSize={13} fill="#fff" letterSpacing={2}>
-							{fields.sponsor_board.toUpperCase()}
-						</text>
-					)}
+					{/* Goalposts: straight uprights, a plain crossbar and a flag on each post */}
+					{goal.uprights.map((x) => (
+						<g key={x}>
+							<rect x={x - 5} y={goal.top} width={10} height={goal.ground - goal.top} fill="#fff" />
+							<polygon points={`${x + 5},${goal.top + 3} ${x + 40},${goal.top + 13} ${x + 5},${goal.top + 25}`} fill="#E3262E" />
+						</g>
+					))}
+					<rect x={goal.uprights[0] - 5} y={goal.crossbar - 5} width={goal.uprights[1] - goal.uprights[0] + 10} height={10} fill="#fff" />
 
 					{ball.z <= 1 && ballMarkup}
 					{aim && (

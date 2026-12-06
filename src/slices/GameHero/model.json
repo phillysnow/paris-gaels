@@ -45,12 +45,6 @@
             "label": "Scoreboard: away team"
           }
         },
-        "sponsor_board": {
-          "type": "Text",
-          "config": {
-            "label": "Crossbar sponsor board text"
-          }
-        },
         "pitch_text": {
           "type": "Text",
           "config": {

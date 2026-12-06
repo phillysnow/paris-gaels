@@ -8,8 +8,8 @@ import { Game } from "./Game";
 export type GameHeroProps = SliceComponentProps<Content.GameHeroSlice>;
 
 /**
- * Homepage hero: a playable night pitch under the Eiffel Tower. Visitors swipe
- * the sliotar over the bar; each score reveals one of the rewards.
+ * Homepage hero: a playable night pitch under the Eiffel Tower. Visitors kick
+ * an O'Neill's football over the bar; each score reveals one of the rewards.
  */
 export default function GameHero({ slice }: GameHeroProps) {
 	return (
