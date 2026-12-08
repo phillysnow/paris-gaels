@@ -18,7 +18,7 @@ export function Roundel({ value, size = "md", label }: { value: string | null | 
 			className={clsx(
 				"type-display inline-flex shrink-0 items-center justify-center rounded-full leading-none",
 				l.bg,
-				l.onBg,
+				l.numeral ?? l.onBg,
 				size === "sm" && "h-6 w-6 text-[0.9375rem]",
 				size === "md" && "h-10 w-10 text-2xl",
 				size === "lg" && "h-14 w-14 text-[2rem]",

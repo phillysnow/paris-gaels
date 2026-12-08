@@ -2,14 +2,19 @@
  * The site borrows the Paris Métro idea: each audience rides its own "line",
  * with its own colour. Editors pick the line on a slice; components read the
  * matching classes from here.
+ *
+ * The colours are the real Métro ones for each line's number (1 Bouton d'Or,
+ * 2 Azur, 3 Olive, 4 Parme). The keys predate that and are stored in Prismic
+ * documents, so they keep their old colour names.
  */
 export type Line = "red" | "yellow" | "green" | "blue";
 
-export const lineStyles: Record<Line, { bg: string; text: string; onBg: string; border: string }> = {
-	red: { bg: "bg-pg-red", text: "text-pg-red-soft", onBg: "text-white", border: "border-pg-red" },
-	yellow: { bg: "bg-pg-gold", text: "text-pg-gold", onBg: "text-pg-navy", border: "border-pg-gold" },
-	green: { bg: "bg-pg-green", text: "text-[#4fd08a]", onBg: "text-white", border: "border-pg-green" },
-	blue: { bg: "bg-pg-royal", text: "text-[#8fb0ff]", onBg: "text-white", border: "border-pg-royal" },
+export const lineStyles: Record<Line, { bg: string; text: string; onBg: string; border: string; numeral?: string }> = {
+	red: { bg: "bg-metro-1", text: "text-metro-1", onBg: "text-pg-navy", border: "border-metro-1" },
+	yellow: { bg: "bg-metro-2", text: "text-[#6ba4e6]", onBg: "text-white", border: "border-metro-2" },
+	// Body text on olive needs navy for contrast, but the large roundel numeral reads fine in white.
+	green: { bg: "bg-metro-3", text: "text-[#b8b74f]", onBg: "text-pg-navy", border: "border-metro-3", numeral: "text-white" },
+	blue: { bg: "bg-metro-4", text: "text-[#e07fc0]", onBg: "text-white", border: "border-metro-4" },
 };
 
 export function line(value: string | null | undefined): (typeof lineStyles)[Line] {
