@@ -33,6 +33,9 @@
             "Stats": {
               "type": "SharedSlice"
             },
+            "JerseyPreview": {
+              "type": "SharedSlice"
+            },
             "PitchSpec": {
               "type": "SharedSlice"
             },
