@@ -31,7 +31,7 @@ npm test
 | Type | Kind | Route | Slices |
 | --- | --- | --- | --- |
 | `home` | Page type, single | `/:lang` | GameHero, Doors, Statement, PhotoStrip, CtaBand |
-| `page` | Page type, repeatable | `/:lang/:uid` | PageHero, LineSteps, Sports, Venues, Packages, Stats, PitchSpec, Statement, PhotoStrip, CtaBand |
+| `page` | Page type, repeatable | `/:lang/:uid` | PageHero, LineSteps, Sports, Venues, Packages, Stats, JerseyPreview, PitchSpec, Statement, PhotoStrip, CtaBand |
 | `settings` | Custom type, single | – | – |
 
 Each audience rides its own Métro "line" colour: red (play), yellow (sponsor), green (pitches). Slices with a `line` field pick it up.
@@ -51,3 +51,15 @@ npx prismic push
 ## The homepage game
 
 `src/slices/GameHero/` holds the game. `scene.ts` has the pitch and goal geometry and the scoring rules, `football.ts` the 3D panel layout of the O'Neill's ball (both with tests), and `Game.tsx` the interactive SVG. Scores are shared through `src/lib/score.ts`, so the Doors slice below the game can light up as visitors score. All the game's words (messages, scoreboard, rewards) are editable in Prismic.
+
+## The sponsor shirt
+
+`src/slices/JerseyPreview/` shows the club shirt in 3D on the Sponsor page, with the front-of-shirt slot empty. Visitors can drop their own logo on it (optionally printed in white); it is drawn in the browser and never uploaded. three.js only loads when the section comes near the viewport.
+
+The shirt is built from O'Neill's flat front and back product shots, not a 3D model: `jersey.ts` inflates the shirt's outline into a body (with tests), and `viewer.ts` maps the front shot onto the front and the back shot onto the back. The textures in `public/jersey/` come from the shots in `scripts/jersey/`:
+
+```bash
+node scripts/jersey/textures.mjs
+```
+
+The script paints out the current front sponsor and fits the back shot to the front's outline. When the kit changes, replace the two shots (800×800 on white) and run it again; if the sponsor sits elsewhere on the new kit, update `SPONSOR` in the script and `SLOT` in `jersey.ts`.
