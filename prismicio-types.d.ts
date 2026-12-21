@@ -108,7 +108,7 @@ interface HomeDocumentData {
  */
 export type HomeDocument<Lang extends string = string> = prismic.PrismicDocumentWithoutUID<Simplify<HomeDocumentData>, "home", Lang>;
 
-type PageDocumentDataSlicesSlice = PageHeroSlice | LineStepsSlice | SportsSlice | PackagesSlice | StatsSlice | JerseyPreviewSlice | PitchSpecSlice | StatementSlice | PhotoStripSlice | VenuesSlice | CtaBandSlice
+type PageDocumentDataSlicesSlice = PageHeroSlice | LineStepsSlice | SportsSlice | PackagesSlice | StatsSlice | PitchSpecSlice | StatementSlice | PhotoStripSlice | VenuesSlice | CtaBandSlice
 
 /**
  * Content for Page documents
@@ -670,134 +670,6 @@ type GameHeroSliceVariation = GameHeroSliceDefault
 export type GameHeroSlice = prismic.SharedSlice<"GameHero", GameHeroSliceVariation>;
 
 /**
- * Primary content in *Jersey Preview → Default → Primary*
- */
-export interface JerseyPreviewSliceDefaultPrimary {
-	/**
-	 * Eyebrow field in *Jersey Preview → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: JerseyPreview.default.primary.eyebrow
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	eyebrow: prismic.KeyTextField;
-	
-	/**
-	 * Heading field in *Jersey Preview → Default → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: JerseyPreview.default.primary.heading
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	heading: prismic.RichTextField;
-	
-	/**
-	 * Description field in *Jersey Preview → Default → Primary*
-	 *
-	 * - **Field Type**: Rich Text
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: JerseyPreview.default.primary.description
-	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
-	 */
-	description: prismic.RichTextField;
-	
-	/**
-	 * Slot label field in *Jersey Preview → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: Printed on the shirt until a logo is added, e.g. YOUR LOGO HERE
-	 * - **API ID Path**: JerseyPreview.default.primary.slot_label
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	slot_label: prismic.KeyTextField;
-	
-	/**
-	 * Upload button field in *Jersey Preview → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: e.g. Try your logo
-	 * - **API ID Path**: JerseyPreview.default.primary.upload_label
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	upload_label: prismic.KeyTextField;
-	
-	/**
-	 * White print toggle field in *Jersey Preview → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: e.g. Print it in white
-	 * - **API ID Path**: JerseyPreview.default.primary.white_label
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	white_label: prismic.KeyTextField;
-	
-	/**
-	 * Remove logo button field in *Jersey Preview → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: e.g. Remove
-	 * - **API ID Path**: JerseyPreview.default.primary.reset_label
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	reset_label: prismic.KeyTextField;
-	
-	/**
-	 * Hint field in *Jersey Preview → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: e.g. Drag to turn the shirt. Your logo stays on your device.
-	 * - **API ID Path**: JerseyPreview.default.primary.hint
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	hint: prismic.KeyTextField;
-	
-	/**
-	 * Shirt description (alt text) field in *Jersey Preview → Default → Primary*
-	 *
-	 * - **Field Type**: Text
-	 * - **Placeholder**: e.g. The Paris Gaels shirt in 3D
-	 * - **API ID Path**: JerseyPreview.default.primary.image_alt
-	 * - **Documentation**: https://prismic.io/docs/fields/text
-	 */
-	image_alt: prismic.KeyTextField;
-	
-	/**
-	 * Cta field in *Jersey Preview → Default → Primary*
-	 *
-	 * - **Field Type**: Link
-	 * - **Placeholder**: *None*
-	 * - **API ID Path**: JerseyPreview.default.primary.cta
-	 * - **Documentation**: https://prismic.io/docs/fields/link
-	 */
-	cta: prismic.Repeatable<prismic.LinkField<string, string, unknown, prismic.FieldState, never>>;
-}
-
-/**
- * Default variation for Jersey Preview Slice
- *
- * - **API ID**: `default`
- * - **Description**: Default
- * - **Documentation**: https://prismic.io/docs/slices
- */
-export type JerseyPreviewSliceDefault = prismic.SharedSliceVariation<"default", Simplify<JerseyPreviewSliceDefaultPrimary>, never>;
-
-/**
- * Slice variation for *Jersey Preview*
- */
-type JerseyPreviewSliceVariation = JerseyPreviewSliceDefault
-
-/**
- * Jersey Preview Shared Slice
- *
- * - **API ID**: `JerseyPreview`
- * - **Description**: The club shirt in 3D, with the front-of-shirt sponsor slot. Visitors can try their own logo on it.
- * - **Documentation**: https://prismic.io/docs/slices
- */
-export type JerseyPreviewSlice = prismic.SharedSlice<"JerseyPreview", JerseyPreviewSliceVariation>;
-
-/**
  * Item in *Line Steps → Default → Primary → Steps*
  */
 export interface LineStepsSliceDefaultPrimaryStepsItem {
@@ -1100,9 +972,134 @@ export interface PageHeroSliceDefaultPrimary {
 export type PageHeroSliceDefault = prismic.SharedSliceVariation<"default", Simplify<PageHeroSliceDefaultPrimary>, never>;
 
 /**
+ * Primary content in *Page Hero → Shirt → Primary*
+ */
+export interface PageHeroSliceJerseyPrimary {
+	/**
+	 * Line field in *Page Hero → Shirt → Primary*
+	 *
+	 * - **Field Type**: Select
+	 * - **Placeholder**: *None*
+	 * - **Default Value**: red
+	 * - **API ID Path**: PageHero.jersey.primary.line
+	 * - **Documentation**: https://prismic.io/docs/fields/select
+	 */
+	line: prismic.SelectField<"red" | "yellow" | "green" | "blue", "filled">;
+	
+	/**
+	 * Eyebrow field in *Page Hero → Shirt → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: PageHero.jersey.primary.eyebrow
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	eyebrow: prismic.KeyTextField;
+	
+	/**
+	 * Heading field in *Page Hero → Shirt → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: PageHero.jersey.primary.heading
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	heading: prismic.RichTextField;
+	
+	/**
+	 * Description field in *Page Hero → Shirt → Primary*
+	 *
+	 * - **Field Type**: Rich Text
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: PageHero.jersey.primary.description
+	 * - **Documentation**: https://prismic.io/docs/fields/rich-text
+	 */
+	description: prismic.RichTextField;
+	
+	/**
+	 * Cta field in *Page Hero → Shirt → Primary*
+	 *
+	 * - **Field Type**: Link
+	 * - **Placeholder**: *None*
+	 * - **API ID Path**: PageHero.jersey.primary.cta
+	 * - **Documentation**: https://prismic.io/docs/fields/link
+	 */
+	cta: prismic.Repeatable<prismic.LinkField<string, string, unknown, prismic.FieldState, never>>;
+	
+	/**
+	 * Slot label field in *Page Hero → Shirt → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: Printed on the shirt until a logo is added, e.g. YOUR LOGO HERE
+	 * - **API ID Path**: PageHero.jersey.primary.slot_label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	slot_label: prismic.KeyTextField;
+	
+	/**
+	 * Upload button field in *Page Hero → Shirt → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: e.g. Try your logo
+	 * - **API ID Path**: PageHero.jersey.primary.upload_label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	upload_label: prismic.KeyTextField;
+	
+	/**
+	 * White print toggle field in *Page Hero → Shirt → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: e.g. Print it in white
+	 * - **API ID Path**: PageHero.jersey.primary.white_label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	white_label: prismic.KeyTextField;
+	
+	/**
+	 * Remove logo button field in *Page Hero → Shirt → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: e.g. Remove
+	 * - **API ID Path**: PageHero.jersey.primary.reset_label
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	reset_label: prismic.KeyTextField;
+	
+	/**
+	 * Hint field in *Page Hero → Shirt → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: e.g. Drag to turn the shirt. Your logo stays on your device.
+	 * - **API ID Path**: PageHero.jersey.primary.hint
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	hint: prismic.KeyTextField;
+	
+	/**
+	 * Shirt description (alt text) field in *Page Hero → Shirt → Primary*
+	 *
+	 * - **Field Type**: Text
+	 * - **Placeholder**: e.g. The Paris Gaels shirt in 3D
+	 * - **API ID Path**: PageHero.jersey.primary.image_alt
+	 * - **Documentation**: https://prismic.io/docs/fields/text
+	 */
+	image_alt: prismic.KeyTextField;
+}
+
+/**
+ * Shirt variation for Page Hero Slice
+ *
+ * - **API ID**: `jersey`
+ * - **Description**: The club shirt in 3D instead of a photo, with the front-of-shirt sponsor slot. Visitors can try their own logo on it.
+ * - **Documentation**: https://prismic.io/docs/slices
+ */
+export type PageHeroSliceJersey = prismic.SharedSliceVariation<"jersey", Simplify<PageHeroSliceJerseyPrimary>, never>;
+
+/**
  * Slice variation for *Page Hero*
  */
-type PageHeroSliceVariation = PageHeroSliceDefault
+type PageHeroSliceVariation = PageHeroSliceDefault | PageHeroSliceJersey
 
 /**
  * Page Hero Shared Slice
@@ -1675,10 +1672,6 @@ declare module "@prismicio/client" {
 			GameHeroSliceDefaultPrimary,
 			GameHeroSliceVariation,
 			GameHeroSliceDefault,
-			JerseyPreviewSlice,
-			JerseyPreviewSliceDefaultPrimary,
-			JerseyPreviewSliceVariation,
-			JerseyPreviewSliceDefault,
 			LineStepsSlice,
 			LineStepsSliceDefaultPrimaryStepsItem,
 			LineStepsSliceDefaultPrimary,
@@ -1691,8 +1684,10 @@ declare module "@prismicio/client" {
 			PackagesSliceDefault,
 			PageHeroSlice,
 			PageHeroSliceDefaultPrimary,
+			PageHeroSliceJerseyPrimary,
 			PageHeroSliceVariation,
 			PageHeroSliceDefault,
+			PageHeroSliceJersey,
 			PhotoStripSlice,
 			PhotoStripSliceDefaultPrimaryPhotosItem,
 			PhotoStripSliceDefaultPrimary,

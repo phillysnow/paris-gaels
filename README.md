@@ -31,7 +31,7 @@ npm test
 | Type | Kind | Route | Slices |
 | --- | --- | --- | --- |
 | `home` | Page type, single | `/:lang` | GameHero, Doors, Statement, PhotoStrip, CtaBand |
-| `page` | Page type, repeatable | `/:lang/:uid` | PageHero, LineSteps, Sports, Venues, Packages, Stats, JerseyPreview, PitchSpec, Statement, PhotoStrip, CtaBand |
+| `page` | Page type, repeatable | `/:lang/:uid` | PageHero, LineSteps, Sports, Venues, Packages, Stats, PitchSpec, Statement, PhotoStrip, CtaBand |
 | `settings` | Custom type, single | – | – |
 
 Each audience rides its own Métro "line" colour: red (play), yellow (sponsor), green (pitches). Slices with a `line` field pick it up.
@@ -54,7 +54,7 @@ npx prismic push
 
 ## The sponsor shirt
 
-`src/slices/JerseyPreview/` shows the club shirt in 3D on the Sponsor page, with the front-of-shirt slot empty. Visitors can drop their own logo on it (optionally printed in white); it is drawn in the browser and never uploaded. three.js only loads when the section comes near the viewport.
+The Sponsor page's hero uses the PageHero slice's **Shirt** variation: the club shirt in 3D instead of a photo, with the front-of-shirt slot empty. Visitors can drop their own logo on it (optionally printed in white); it is drawn in the browser and never uploaded. three.js loads after the page, so the flat shot shows first. The viewer lives in `src/components/jersey/`.
 
 The shirt is built from O'Neill's flat front and back product shots, not a 3D model: `jersey.ts` inflates the shirt's outline into a body (with tests), and `viewer.ts` maps the front shot onto the front and the back shot onto the back. The textures in `public/jersey/` come from the shots in `scripts/jersey/`:
 
