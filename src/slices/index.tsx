@@ -14,7 +14,6 @@ export const components: Parameters<typeof SliceZone>[0]["components"] = {
 	Sports: dynamic(() => import("./Sports")),
 	Packages: dynamic(() => import("./Packages")),
 	Stats: dynamic(() => import("./Stats")),
-	JerseyPreview: dynamic(() => import("./JerseyPreview")),
 	PitchSpec: dynamic(() => import("./PitchSpec")),
 	PhotoStrip: dynamic(() => import("./PhotoStrip")),
 	CtaBand: dynamic(() => import("./CtaBand")),

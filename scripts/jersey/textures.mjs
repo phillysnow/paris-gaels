@@ -9,7 +9,7 @@
  * - The white background becomes transparent. Colours are padded outwards past
  *   the edge so texture filtering never pulls white into the silhouette.
  * - The front sponsor (HANNON and its stripes) is painted out, so the slot is
- *   empty for the logo the page draws there (see SLOT in src/slices/JerseyPreview/jersey.ts).
+ *   empty for the logo the page draws there (see SLOT in src/components/jersey/jersey.ts).
  * - The back is mirrored (it is seen from behind) and stretched row by row onto
  *   the front's silhouette, so both faces share one outline and one set of UVs.
  *
