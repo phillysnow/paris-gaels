@@ -29,7 +29,7 @@ export default function Venues({ slice, context }: VenuesProps) {
 						<PrismicRichText field={description} />
 					</div>
 				</div>
-				<ul className="grid gap-4 md:grid-cols-2">
+				<ul className="grid gap-4 lg:grid-cols-3">
 					{venues.map((venue, i) => (
 						<li key={i} className="flex flex-col gap-4 rounded-3xl border border-pg-rule-2 p-7">
 							<div className="flex flex-col gap-1.5">
