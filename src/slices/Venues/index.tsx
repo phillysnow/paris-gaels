@@ -14,6 +14,17 @@ const labels = {
 	en: { address: "Address", transport: "Getting there", schedule: "Schedule" },
 };
 
+/** A labelled detail. The label sits above its value, or beside it where the card spans the page. */
+function Detail({ label, value }: { label: string; value: string | null }) {
+	if (!value) return null;
+	return (
+		<div className="flex flex-col gap-0.5 sm:grid sm:grid-cols-[6.5rem_1fr] sm:items-baseline sm:gap-2 lg:flex lg:gap-0.5">
+			<dt className="text-sm font-semibold text-pg-mist-2">{label}</dt>
+			<dd>{value}</dd>
+		</div>
+	);
+}
+
 export default function Venues({ slice, context }: VenuesProps) {
 	const { eyebrow, heading, description, venues } = slice.primary;
 	const t = (context as { lang?: string } | undefined)?.lang?.startsWith("en") ? labels.en : labels.fr;
@@ -31,33 +42,19 @@ export default function Venues({ slice, context }: VenuesProps) {
 				</div>
 				<ul className="grid gap-4 lg:grid-cols-3">
 					{venues.map((venue, i) => (
-						<li key={i} className="flex flex-col gap-4 rounded-3xl border border-pg-rule-2 p-7">
+						// Three across, the cards share rows so their details start level whatever the length of the name.
+						<li key={i} className="flex flex-col gap-4 rounded-3xl border border-pg-rule-2 p-7 lg:row-span-3 lg:grid lg:grid-rows-subgrid lg:gap-5">
 							<div className="flex flex-col gap-1.5">
 								{venue.sports && <p className="text-sm font-bold text-pg-red-soft">{venue.sports}</p>}
 								<h3 className="type-display text-4xl">{venue.name}</h3>
 							</div>
-							<dl className="grid gap-2 text-[0.9375rem] text-pg-mist sm:grid-cols-[6.5rem_1fr]">
-								{venue.address && (
-									<>
-										<dt className="font-semibold text-pg-mist-2">{t.address}</dt>
-										<dd>{venue.address}</dd>
-									</>
-								)}
-								{venue.transport && (
-									<>
-										<dt className="font-semibold text-pg-mist-2">{t.transport}</dt>
-										<dd>{venue.transport}</dd>
-									</>
-								)}
-								{venue.schedule && (
-									<>
-										<dt className="font-semibold text-pg-mist-2">{t.schedule}</dt>
-										<dd>{venue.schedule}</dd>
-									</>
-								)}
+							<dl className="flex flex-col gap-3.5 text-pg-mist sm:gap-2 lg:gap-3.5">
+								<Detail label={t.address} value={venue.address} />
+								<Detail label={t.transport} value={venue.transport} />
+								<Detail label={t.schedule} value={venue.schedule} />
 							</dl>
 							{prismic.isFilled.link(venue.map) && (
-								<PrismicNextLink field={venue.map} className="mt-auto self-start font-bold underline decoration-1 underline-offset-4 hover:text-pg-red-soft" />
+								<PrismicNextLink field={venue.map} className="mt-auto self-start justify-self-start font-bold underline decoration-1 underline-offset-4 hover:text-pg-red-soft" />
 							)}
 						</li>
 					))}
